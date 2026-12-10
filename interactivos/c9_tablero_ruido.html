@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador · ¿Tablero o ruido? — Clase 9</title>
+<style>
+  :root{
+    --azul:#0a7fb4; --azul-osc:#00527e; --azul-txt:#075d86; --tinta:#0e2a38;
+    --gris:#3f5a68; --linea:#d9e4e9; --fondo:#f4f8fa; --panel:#ffffff;
+    --verde:#1f9d6b; --rojo:#d9534f; --ambar:#e6a417; --naranja:#e8623a;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5;padding:16px}
+  .wrap{max-width:1000px;margin:0 auto}
+  .eyebrow{font-size:12.5px;font-weight:800;color:var(--azul-txt);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+  h1{font-size:22px;line-height:1.2;margin:0 0 6px}
+  .lead{font-size:14.5px;color:var(--gris);margin:0 0 16px;max-width:75ch}
+  .grid{display:flex;flex-wrap:wrap;gap:16px}
+  .col{flex:1 1 400px;min-width:0}
+  .panel{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(14,42,56,.04);margin-bottom:16px}
+  .panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--azul-txt);margin:0 0 12px;font-weight:800}
+  label.field{display:block;font-size:13.5px;font-weight:700;margin:12px 0 4px}
+  label.field:first-of-type{margin-top:0}
+  .fieldval{font-weight:800;color:var(--azul)}
+  input[type=range]{width:100%;accent-color:var(--azul);height:26px}
+  .hint{font-size:12px;color:var(--gris);margin:2px 0 0}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .kpi{background:var(--fondo);border:1px solid var(--linea);border-radius:12px;padding:10px 12px}
+  .kpi .k{font-size:11.5px;color:var(--gris);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .kpi .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+  .kpi .s{font-size:12px;color:var(--gris)}
+  .veredicto{margin-top:12px;border-radius:12px;padding:12px 14px;font-size:14px}
+  .ruido{background:#fbe9e7;border:1px solid #f2b8ad}
+  .senal{background:#eaf6ec;border:1px solid #b6dfc2}
+  .silencio{background:#fff6e0;border:1px solid #f0d48a}
+  .veredicto b{display:block;font-size:15px;margin-bottom:2px}
+  .tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+  .tab{border:1px solid var(--linea);background:var(--fondo);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--tinta)}
+  .tab[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+  svg{width:100%;height:auto;display:block}
+  .tabla{width:100%;border-collapse:collapse;font-size:13.5px}
+  .tabla th,.tabla td{padding:6px 6px;border-bottom:1px solid var(--linea);text-align:right;font-variant-numeric:tabular-nums}
+  .tabla th:first-child,.tabla td:first-child{text-align:left}
+  .tabla th{font-size:11.5px;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
+  details{font-size:13px;color:var(--gris)}
+  details summary{cursor:pointer;font-weight:700;color:var(--azul-txt)}
+  .nota{font-size:12px;color:var(--gris);margin-top:8px}
+  .fila{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}
+  .fila .n{flex:0 0 150px}
+  .fila .barra{flex:1;background:var(--fondo);border-radius:6px;height:22px;position:relative;max-width:520px}
+  .fila .barra i{display:block;height:100%;border-radius:6px;background:#9fb8c4}
+  .fila.cs .barra i{background:var(--naranja)}
+  .fila.cs .n{font-weight:800}
+  .fila .val{flex:0 0 78px;font-variant-numeric:tabular-nums;font-weight:700}
+  @media (max-width:520px){ .fila .n{flex-basis:112px;font-size:13px} .fila .val{flex-basis:64px;font-size:13px} }
+  .reto{background:#0e2a38;color:#fff;border-radius:14px;padding:14px 16px}
+  .reto h2{color:#f0b441}
+  .reto p{margin:6px 0;font-size:14px}
+  .ok{color:#7fd6a8;font-weight:800}
+  @media (max-width:520px){ .kpis{grid-template-columns:1fr 1fr} .kpi .v{font-size:20px} h1{font-size:19px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Clase 9 · Simulador · Del tablero al chat</p>
+  <h1>¿Tablero o ruido?</h1>
+  <p class="lead">Sos el jefe de muelle. Tu tablero marca una <b>alarma</b> cada vez que lo que pesa la balanza difiere de lo que el barco declaró a bordo más que el umbral. Moví el umbral y mirá qué pasa con las alarmas, con tu semana y con el ranking de barcos. Son las <b>200 descargas</b> de la planta del curso, de julio a septiembre de 2026.</p>
+
+  <div class="grid">
+    <div class="col">
+      <div class="panel">
+        <h2>Tus decisiones</h2>
+        <label class="field" for="umbral">Umbral de alarma: ± <span class="fieldval" id="umbralVal">5,0</span> %</label>
+        <input type="range" id="umbral" min="1" max="15" step="0.5" value="5">
+        <p class="hint">La planta lo tenía en ±5 %.</p>
+        <label class="field" for="minutos">Minutos para revisar cada alarma: <span class="fieldval" id="minutosVal">15</span></label>
+        <input type="range" id="minutos" min="5" max="45" step="5" value="15">
+        <p class="hint">Supuesto didáctico: llamar al barco, repesar o revisar el parte.</p>
+      </div>
+      <div class="panel">
+        <h2>Lo que produce tu tablero</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="k">Alarmas</div><div class="v" id="kExc">131</div><div class="s" id="kExcS">de 200 descargas</div></div>
+          <div class="kpi"><div class="k">Por semana</div><div class="v" id="kSem">10</div><div class="s">en 13 semanas</div></div>
+          <div class="kpi"><div class="k">Tu tiempo</div><div class="v" id="kHs">2,5 h</div><div class="s">por semana revisando</div></div>
+        </div>
+        <div class="veredicto" id="veredicto"></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <h2>Las 200 diferencias</h2>
+        <div class="tabs" role="group" aria-label="Vista">
+          <button class="tab" id="tHist" aria-pressed="true">Histograma</button>
+          <button class="tab" id="tSerie" aria-pressed="false">Descarga por descarga</button>
+        </div>
+        <svg id="graf" viewBox="0 0 460 250" role="img" aria-label="Gráfico de diferencias entre lo declarado y lo pesado"></svg>
+        <p class="nota" id="notaGraf"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>¿Quién es el sospechoso?</h2>
+    <div class="tabs" role="group" aria-label="Ranking">
+      <button class="tab" id="rCant" aria-pressed="true">Por cantidad de alarmas</button>
+      <button class="tab" id="rTasa" aria-pressed="false">Por tasa (alarmas / descargas)</button>
+      <button class="tab" id="rMedia" aria-pressed="false">Por desvío promedio</button>
+    </div>
+    <div id="rank" role="img" aria-label="Ranking de barcos"></div>
+    <p class="nota" id="notaRank"></p>
+  </div>
+
+  <div class="reto">
+    <h2>🎯 Reto</h2>
+    <p>Elegí un umbral que deje <b>2 alarmas por semana o menos</b>. Después mirá el ranking por desvío promedio y respondé en el foro de la clase o en la comunidad: ¿la alarma por descarga sirve para encontrar a un barco que declara de más? ¿Qué indicador pondrías en su lugar?</p>
+    <p id="retoEstado">—</p>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <details>
+      <summary>Ver los datos y los supuestos</summary>
+      <p><b>Datos:</b> diferencia porcentual entre kilos pesados en el muelle y kilos declarados a bordo, por descarga, de la vista de reconciliación de capturas de la planta simulada del curso («Fishy»), 01/07 al 30/09/2026. Son datos didácticos: no corresponden a ninguna empresa real. Es el mismo caso del <i>Crimen del Golfo · Expediente 02</i>.</p>
+      <p><b>Supuestos visibles:</b> 13 semanas en el período; el tiempo de revisión por alarma lo elegís vos. Los cortes del veredicto (más de 30 % de alarmas = ruido; menos de 2 % = silencio) son una regla didáctica del curso, no una norma.</p>
+      <p><b>Cómo se conecta:</b> Clase 6 (el umbral es una decisión) · Clase 8 (mirarlo como auditor) · Clase 9 (indicador, umbral y acción).</p>
+    </details>
+  </div>
+</div>
+
+<script>
+const BARCOS = [
+  { nom:'Cruz del Sur', d:[1.6,4.0,-11.8,-14.1,-14.0,13.8,11.4,7.9,0.9,11.2,14.4,4.5,1.4,14.1,-11.3,-6.0,2.4,5.7,-7.3,6.3,-4.9,1.3,-2.3,12.6,-13.8,-13.2,3.9,8.7,8.2,10.3,-1.3,2.9,7.1,-14.7,-6.3,15.0,6.5,4.1,1.7,-4.5,-2.4,-11.5,-13.0,11.7,-2.6,14.5,12.3,-3.0,12.5] },
+  { nom:'Don Alberto', d:[-13.1,-1.5,7.7,2.7,-8.5,3.0,12.6,-8.9,-10.8,-7.6,12.7,13.2,14.8,9.5,-10.0,9.1,-8.2,9.7,-11.4,-4.5,3.3,12.1,8.5,9.5,0.8,0.5,8.9,1.3,-1.0,4.8,0.5,13.8,-6.5,-11.2,11.5,3.0,14.9,9.7,-1.2,-9.5,7.4] },
+  { nom:'Estrella Azul', d:[11.0,-14.2,-14.5,-10.4,2.2,12.2,7.8,-7.5,10.8,-0.6,8.1,0.2,8.9,-9.9,-11.5,-8.1,0.7,-4.7,-8.1,2.2,1.1,-6.0,-3.1,11.2,0.3,13.3,-2.9,-0.4,-2.2,-12.9,-14.0,7.2,6.2,1.4,-12.5,-1.0,4.2,-6.0,-14.3,1.4,-7.4,-13.0,-3.9,-2.0,-9.1,4.2] },
+  { nom:'Nueva Esperanza', d:[9.6,11.9,-3.2,6.8,-9.2,7.0,10.7,-1.4,4.2,-12.7,2.9,-0.3,1.7,12.6,9.5,7.3,-10.5,2.2,9.6,15.0,1.1,9.1,-0.2,-4.0,8.9,-12.8,7.8,8.7,-8.6,5.2,-13.5,-13.4,1.3,5.7,13.8] },
+  { nom:'San Rafael', d:[9.1,-1.8,13.4,-6.1,8.1,-3.1,-9.1,12.3,10.3,13.2,-10.1,-5.1,9.3,-5.0,11.7,-8.5,-12.7,5.4,-5.8,-12.1,-0.7,12.3,-5.1,8.8,1.9,-14.8,-3.2,-3.7,2.2] }
+];
+const FLOTA = BARCOS.flatMap(b=>b.d.map(v=>({v,b:b.nom})));
+const SEMANAS = 13;
+const fmt = (x,dec=0)=> x.toFixed(dec).replace('.',',');
+const $ = id=>document.getElementById(id);
+const st = { u:5, min:15, vista:'hist', rank:'cant' };
+
+function alarmas(d,u){ return d.filter(x=>Math.abs(x)>u).length; }
+
+function dibujarHist(){
+  const W=460,H=250,x0=40,x1=432,y0=14,y1=210;
+  const bins=Array(12).fill(0); FLOTA.forEach(o=>bins[Math.min(11,Math.floor((o.v+15)/2.5))]++);
+  const mx=Math.max(...bins), bw=(x1-x0)/12, X=v=>x0+(v+15)/30*(x1-x0);
+  let s='';
+  s+=`<rect x="${X(-st.u)}" y="${y0}" width="${X(st.u)-X(-st.u)}" height="${y1-y0}" fill="#1f9d6b" opacity=".08"/>`;
+  bins.forEach((c,i)=>{ const lo=-15+i*2.5, h=(y1-y0-10)*c/mx;
+    const fuera = (lo+2.5<=-st.u)||(lo>=st.u), parcial=!fuera && (lo<-st.u||lo+2.5>st.u);
+    s+=`<rect x="${x0+i*bw+2}" y="${y1-h}" width="${bw-4}" height="${h}" fill="${fuera?'#e8623a':(parcial?'#f0a58a':'#6fa8dc')}"/>`;
+    s+=`<text x="${x0+i*bw+bw/2}" y="${y1-h-4}" font-size="10" text-anchor="middle" fill="#3f5a68">${c}</text>`; });
+  [-15,-10,-5,0,5,10,15].forEach(v=>s+=`<text x="${X(v)}" y="${y1+16}" font-size="11" text-anchor="middle" fill="#3f5a68">${v>0?'+':''}${v}%</text>`);
+  [-1,1].forEach(sg=>s+=`<line x1="${X(sg*st.u)}" y1="${y0}" x2="${X(sg*st.u)}" y2="${y1}" stroke="#e6a417" stroke-width="3"/>`);
+  s+=`<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="#0e2a38"/>`;
+  s+=`<text x="${x0}" y="${H-6}" font-size="11" fill="#3f5a68">diferencia pesado vs. declarado · cantidad de descargas por franja</text>`;
+  $('graf').innerHTML=s;
+  $('notaGraf').textContent='Las diferencias se reparten parejo entre −15 % y +15 %: ese es el ruido normal de la balanza y la declaración en esta planta. Naranja: descargas que disparan alarma.';
+}
+function dibujarSerie(){
+  const W=460,H=250,x0=34,x1=452,yc=118,k=6.6; const bw=(x1-x0)/FLOTA.length;
+  let s=`<rect x="${x0}" y="${yc-st.u*k}" width="${x1-x0}" height="${2*st.u*k}" fill="#1f9d6b" opacity=".1"/>`;
+  let pos=0;
+  BARCOS.forEach((b,bi)=>{ const xa=x0+pos*bw;
+    b.d.forEach((v,i)=>{ const x=x0+(pos+i)*bw, h=Math.abs(v)*k, f=Math.abs(v)>st.u;
+      s+=`<rect x="${x}" y="${v>0?yc-h:yc}" width="${Math.max(bw-.6,.8)}" height="${h}" fill="${f?'#e8623a':'#6fa8dc'}"/>`; });
+    pos+=b.d.length;
+    s+=`<line x1="${x0+pos*bw}" y1="14" x2="${x0+pos*bw}" y2="222" stroke="#d9e4e9"/>`;
+    s+=`<text x="${(xa+x0+pos*bw)/2}" y="240" font-size="10" text-anchor="middle" fill="#3f5a68">${b.nom}</text>`; });
+  s+=`<line x1="${x0}" y1="${yc}" x2="${x1}" y2="${yc}" stroke="#0e2a38"/>`;
+  [15,-15].forEach(v=>s+=`<text x="2" y="${yc-v*k+4}" font-size="10" fill="#3f5a68">${v>0?'+':''}${v}%</text>`);
+  $('graf').innerHTML=s;
+  $('notaGraf').textContent='Cada barra es una descarga, ordenadas por barco y por fecha. Ningún barco tiene un patrón distinto al resto.';
+}
+function dibujarRank(){
+  const filas=BARCOS.map(b=>{const a=alarmas(b.d,st.u), m=b.d.reduce((x,y)=>x+y,0)/b.d.length; return {nom:b.nom,n:b.d.length,a,t:100*a/b.d.length,m};});
+  let key, mx, lab;
+  if(st.rank==='cant'){ filas.sort((p,q)=>q.a-p.a); mx=Math.max(1,...filas.map(f=>f.a)); key=f=>f.a; lab=f=>`${f.a} de ${f.n}`; }
+  else if(st.rank==='tasa'){ filas.sort((p,q)=>q.t-p.t); mx=100; key=f=>f.t; lab=f=>`${fmt(f.t)} %`; }
+  else { filas.sort((p,q)=>Math.abs(q.m)-Math.abs(p.m)); mx=15; key=f=>Math.abs(f.m); lab=f=>`${f.m>0?'+':'−'}${fmt(Math.abs(f.m),1)} %`; }
+  let s='';
+  filas.forEach((f,i)=>{ const w=100*key(f)/mx, cs=f.nom==='Cruz del Sur';
+    s+=`<div class="fila${cs?' cs':''}"><span class="n">${i+1}. ${f.nom}</span><span class="barra"><i style="width:${Math.max(w,0.5)}%"></i></span><span class="val">${lab(f)}</span></div>`; });
+  $('rank').innerHTML=s;
+  const cs=filas.findIndex(f=>f.nom==='Cruz del Sur')+1;
+  $('notaRank').innerHTML = st.rank==='cant'
+    ? `Por cantidad, <b>Cruz del Sur</b> queda ${cs}.º. Pero es el barco que más descarga (49 de 200): más descargas, más alarmas.`
+    : st.rank==='tasa'
+    ? `Por tasa, <b>Cruz del Sur</b> queda ${cs}.º de 5. Las tasas de todos los barcos son parecidas: el umbral mide ruido, no a un barco.`
+    : `El desvío promedio de cada barco está entre −2 % y +2,5 %: ninguno declara de más ni de menos de forma sistemática. Para encontrar a uno que sí lo haga, este es el indicador a seguir, no la alarma por descarga.`;
+}
+function actualizar(){
+  $('umbralVal').textContent=fmt(st.u,1); $('minutosVal').textContent=st.min;
+  const a=alarmas(FLOTA.map(o=>o.v),st.u), pct=100*a/FLOTA.length, sem=a/SEMANAS, hs=sem*st.min/60;
+  $('kExc').textContent=a; $('kExcS').textContent=`de 200 descargas (${fmt(pct,1)} %)`;
+  $('kSem').textContent=fmt(sem, sem<10?1:0); $('kHs').textContent=fmt(hs,1)+' h';
+  const v=$('veredicto');
+  if(pct>30){ v.className='veredicto ruido'; v.innerHTML=`<b>Ruido</b>${fmt(pct,1)} de cada 100 descargas dan alarma. Cuando casi todo es alarma, nadie la mira: es el umbral que tenía la planta.`; }
+  else if(pct>=2){ v.className='veredicto senal'; v.innerHTML=`<b>Alarma manejable</b>${fmt(sem,1)} alarmas por semana. Ahora la pregunta es otra: ¿lo que marca es un problema o sigue siendo ruido? Mirá el ranking por desvío promedio.`; }
+  else { v.className='veredicto silencio'; v.innerHTML=`<b>Silencio</b>Casi no hay alarmas. Ojo: un umbral tan alto también puede dejar pasar un barco que declare de más de a poco, descarga tras descarga.`; }
+  $('retoEstado').innerHTML = sem<=2 ? `<span class="ok">✔ Lo lograste: ${fmt(sem,1)} alarmas por semana con ±${fmt(st.u,1)} %.</span> Ahora respondé la pregunta.` : `Hoy: ${fmt(sem,1)} alarmas por semana. Seguí moviendo el umbral.`;
+  (st.vista==='hist'?dibujarHist:dibujarSerie)(); dibujarRank();
+}
+$('umbral').addEventListener('input',e=>{st.u=+e.target.value;actualizar();});
+$('minutos').addEventListener('input',e=>{st.min=+e.target.value;actualizar();});
+function tabs(ids,set){ ids.forEach(([id,val])=>$(id).addEventListener('click',()=>{ set(val); ids.forEach(([j])=>$(j).setAttribute('aria-pressed', j===id)); actualizar(); })); }
+tabs([['tHist','hist'],['tSerie','serie']],v=>st.vista=v);
+tabs([['rCant','cant'],['rTasa','tasa'],['rMedia','media']],v=>st.rank=v);
+actualizar();
+</script>
+</body>
+</html>
