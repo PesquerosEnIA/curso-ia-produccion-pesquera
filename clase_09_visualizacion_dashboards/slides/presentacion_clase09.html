@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 9 · Del tablero al chat</title>
+<meta name="description" content="Apertura de la Clase 9 (Ariel Giamportone) del curso IA Aplicada a la Producción Pesquera (UTN FRCh · PesquerosEnIA): puente con la clase de agentes, cinco años de BI, indicador-umbral-acción con datos de la planta del curso, cinco preguntas de auditor y pase a Damián Giacone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abismo:#07161F; --sonda:#0E2C3D; --plataforma:#164055; --carta:#EFE6D2; --tenue:#B9AE96;
+  --langostino:#E8623A; --marea:#48B39C; --boya:#F0B441; --transito:#6FA8DC; --frio:#2b5fa8;
+  --linea:rgba(239,230,210,.14); --linea2:rgba(239,230,210,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#03090d;overflow:hidden}
+body{font-family:'Archivo',system-ui,sans-serif;color:var(--carta)}
+.escenario{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.lienzo{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--abismo);padding:70px 90px 80px;display:none;overflow:hidden}
+.slide.activa{display:block;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.activa{animation:none}}
+.slide::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 110% -10%,rgba(72,179,156,.10),transparent 60%),
+  radial-gradient(700px 500px at -10% 120%,rgba(232,98,58,.08),transparent 60%);pointer-events:none}
+.slide>*{position:relative}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--tenue);margin-bottom:14px}
+.eyebrow b{color:var(--boya);font-weight:600}
+h1{font-family:'Archivo Black',sans-serif;font-size:92px;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+h2{font-family:'Archivo Black',sans-serif;font-size:56px;line-height:1.02;letter-spacing:-.015em;margin-bottom:22px}
+h1 em,h2 em{font-style:normal;color:var(--langostino)}
+h2 .v{color:var(--marea)} h2 .a{color:var(--boya)}
+p.lead{font-size:30px;line-height:1.35;color:var(--carta);max-width:1250px}
+p.lead b{color:var(--boya)}
+.sub{font-size:24px;color:var(--tenue);line-height:1.4}
+.mono{font-family:'IBM Plex Mono',monospace}
+.cols{display:flex;gap:34px}
+.col{flex:1;min-width:0}
+.card{background:var(--sonda);border:1px solid var(--linea);border-radius:18px;padding:24px 26px}
+.card h3{font-size:28px;margin-bottom:8px}
+.card p,.card li{font-size:22px;line-height:1.4;color:var(--carta)}
+.card .k{font-family:'IBM Plex Mono',monospace;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);margin-bottom:6px}
+ul.lista{list-style:none}
+ul.lista li{padding-left:30px;position:relative;margin:10px 0;font-size:25px;line-height:1.35}
+ul.lista li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:12px;border-radius:3px;background:var(--marea)}
+.frase{font-family:'Archivo Black',sans-serif;font-size:44px;line-height:1.12}
+.cita{border-left:6px solid var(--boya);padding:10px 0 10px 26px;font-size:30px;line-height:1.35;font-style:italic}
+.cita span{display:block;font-style:normal;font-size:20px;color:var(--tenue);margin-top:8px;font-family:'IBM Plex Mono',monospace}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:17px;padding:5px 12px;border-radius:99px;border:1px solid var(--linea2);color:var(--carta);margin:0 8px 8px 0}
+.tag.v{border-color:var(--marea);color:var(--marea)} .tag.a{border-color:var(--boya);color:var(--boya)} .tag.r{border-color:var(--langostino);color:var(--langostino)}
+.pie{position:absolute;left:90px;right:90px;bottom:26px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:15px;color:#6b7c84;letter-spacing:.08em}
+svg text{font-family:'IBM Plex Mono',monospace}
+svg .arch text{font-family:'Archivo',sans-serif}
+.fuente{position:absolute;right:90px;bottom:52px;font-family:'IBM Plex Mono',monospace;font-size:15px;color:#6b7c84;text-align:right;max-width:900px}
+.seccion{background:linear-gradient(135deg,#0E2C3D,#07161F 60%)}
+.seccion .num{font-family:'Archivo Black',sans-serif;font-size:260px;line-height:.8;color:rgba(240,180,65,.14);position:absolute;right:80px;bottom:40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.regla{background:var(--sonda);border:1px solid var(--linea);border-top:6px solid var(--boya);border-radius:14px;padding:20px 20px}
+.regla .n{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--tenue);letter-spacing:.12em}
+.regla .t{font-family:'Archivo Black',sans-serif;font-size:30px;line-height:1.1;margin:10px 0 14px}
+.regla .e{font-size:21px;line-height:1.4;color:var(--tenue)}
+.regla{min-height:380px}
+.regla .e b{color:var(--carta)}
+
+/* barra, notas, ayuda */
+.hud{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgba(239,230,210,.08);z-index:5}
+.hud i{display:block;height:100%;background:var(--boya);width:0;transition:width .3s}
+.contador{position:fixed;right:14px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6b7c84;z-index:5}
+.nav{position:fixed;left:14px;bottom:10px;display:flex;gap:6px;z-index:5;opacity:.25;transition:opacity .2s}
+.nav:hover{opacity:1}
+.nav button{font-family:'IBM Plex Mono',monospace;background:#0E2C3D;color:#EFE6D2;border:1px solid rgba(239,230,210,.25);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+.notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(3,9,13,.96);border-top:2px solid var(--boya);padding:16px 22px 34px;z-index:6;display:none;font-size:16px;line-height:1.5}
+.notas.show{display:block}
+.notas h4{font-family:'IBM Plex Mono',monospace;color:var(--boya);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.notas b{color:var(--boya)}
+.notas ul{margin:6px 0 0 18px}
+aside.nota{display:none}
+.marca{position:absolute;top:16px;right:22px;display:flex;gap:8px;z-index:3}
+.marca span{background:#fff;border-radius:8px;height:40px;padding:4px 8px;display:flex;align-items:center}
+.marca img{height:30px;display:block}
+.logos{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.logo{background:#fff;border-radius:14px;height:96px;padding:12px 20px;display:flex;align-items:center;justify-content:center}
+.logo img{display:block;max-width:230px}
+.foto{padding:0}
+.foto figure{position:absolute;inset:0;margin:0;background:#0E2C3D}
+.foto figure img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .falta-box{display:none}
+.foto figure.falta img{display:none}
+.foto figure.falta .falta-box{display:flex;flex-direction:column;justify-content:center;align-items:center;position:absolute;top:60px;bottom:60px;right:60px;left:52%;border:3px dashed rgba(239,230,210,.3);border-radius:24px;color:#B9AE96;font-family:'IBM Plex Mono',monospace;font-size:22px;text-align:center;gap:10px;padding:40px}
+.foto .velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,22,31,.92) 0%,rgba(7,22,31,.55) 42%,rgba(7,22,31,0) 70%)}
+.foto .texto{position:absolute;left:90px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
+.foto.contain figure{left:48%;background:#07161F}
+.foto.contain figure img{object-fit:contain}
+.foto.contain .velo{display:none}
+.foto.contain .texto{width:620px}
+.foto .credito{position:absolute;right:24px;bottom:18px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:rgba(239,230,210,.7);background:rgba(7,22,31,.6);padding:4px 10px;border-radius:6px}
+.dato{background:var(--sonda);border:1px solid var(--linea);border-radius:18px;padding:22px 24px}
+.dato .n{font-family:'Archivo Black',sans-serif;font-size:74px;line-height:1;color:var(--boya)}
+.dato .t{font-size:23px;line-height:1.35;margin-top:8px}
+.dato .c{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--tenue);margin-top:10px}
+.biblio li{font-size:19px;line-height:1.45;margin:0 0 12px 0;list-style:none;padding-left:26px;position:relative;color:var(--carta)}
+.biblio li::before{content:"›";position:absolute;left:4px;color:var(--boya)}
+.biblio i{color:var(--tenue)}
+
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--linea2);background:#000 center/cover no-repeat;cursor:pointer}
+.video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,31,0) 55%,rgba(7,22,31,.85))}
+.video .play{position:absolute;left:50%;top:50%;width:110px;height:76px;margin:-38px 0 0 -55px;border-radius:18px;background:rgba(232,98,58,.92);z-index:1}
+.video .play::before{content:"";position:absolute;left:44px;top:22px;border-left:30px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.video .rot{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;font-family:'IBM Plex Mono',monospace;font-size:15px;color:#EFE6D2}
+.video .rot a{color:var(--boya)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.biblio li{font-size:16px;margin-bottom:9px;break-inside:avoid}
+</style>
+</head>
+<body>
+<div class="escenario"><div class="lienzo" id="lienzo">
+
+<!-- 1 · PORTADA -->
+<section class="slide" data-sec="Apertura">
+  <div class="eyebrow">IA aplicada a la producción pesquera · <b>Clase 9</b> · Visualización y dashboards</div>
+  <h1 style="margin-top:40px">Del tablero<br>al <em>chat</em></h1>
+  <p class="lead" style="margin-top:34px">Si los agentes deciden, <b>¿por dónde mira la persona que responde por la planta?</b></p>
+  <svg width="1420" height="230" viewBox="0 0 1420 230" style="position:absolute;left:90px;bottom:90px" aria-label="Ilustración: el agente actúa y el tablero rinde cuentas">
+    <g class="arch" font-weight="700" font-size="32">
+      <rect x="0" y="40" width="420" height="120" rx="16" fill="#0E2C3D" stroke="#E8623A" stroke-width="3"/><text x="210" y="96" text-anchor="middle" fill="#E8623A">El agente actúa</text>
+      <rect x="1000" y="40" width="420" height="120" rx="16" fill="#164055" stroke="#48B39C" stroke-width="3"/><text x="1210" y="96" text-anchor="middle" fill="#48B39C">El tablero rinde cuentas</text>
+    </g>
+    <g font-size="17" fill="#B9AE96" text-anchor="middle"><text x="210" y="132">clase 8 · flota, muelle, calidad, ventas</text><text x="1210" y="132">clase 9 · lo que pasó, quién decidió</text></g>
+    <path d="M425 100 H990" stroke="#F0B441" stroke-width="3" stroke-dasharray="10 8"/><path d="M988 92 L1002 100 L988 108 Z" fill="#F0B441"/>
+    <text x="710" y="86" text-anchor="middle" fill="#F0B441" font-size="18">LA PERSONA EN EL MEDIO</text>
+  </svg>
+  <div class="pie"><span>Damián Giacone · apertura: Ariel Giamportone</span><span>14/12/2026 · 18:00</span></div>
+  <aside class="nota"><h4>+0:00 · Apertura (30 s)</h4>«Abro yo con cinco minutos para unir con la clase de agentes; la clase es de Damián.» Teclas: <b>→</b> avanzar · <b>F</b> pantalla completa · <b>N</b> notas.</aside>
+</section>
+
+<!-- 2 · DÓNDE ESTAMOS -->
+<section class="slide" data-sec="Apertura">
+  <div class="eyebrow">Dónde estamos</div>
+  <h2>Cada clase, <em>un escalón</em></h2>
+  <div class="grid5" style="margin-top:26px">
+    <div class="regla" style="min-height:300px;border-top-color:var(--transito)"><div class="n">C4 · C5</div><div class="t">Describir</div><div class="e">Sensores, datos y el viaje del dato.</div></div>
+    <div class="regla" style="min-height:300px;border-top-color:var(--transito)"><div class="n">C6</div><div class="t">Predecir</div><div class="e">Modelos y el umbral como decisión.</div></div>
+    <div class="regla" style="min-height:300px;border-top-color:var(--transito)"><div class="n">C7</div><div class="t">Ver</div><div class="e">La cámara en la línea.</div></div>
+    <div class="regla" style="min-height:300px;border-top-color:var(--langostino)"><div class="n">C8</div><div class="t">Actuar</div><div class="e">Agentes que perciben, deciden y actúan.</div></div>
+    <div class="regla" style="min-height:300px;border-top-color:var(--marea);background:#164055"><div class="n">C9 · HOY</div><div class="t" style="color:var(--marea)">Mirar y decidir</div><div class="e"><b>Qué pasó, por qué y quién decidió.</b></div></div>
+  </div>
+  <p class="sub" style="margin-top:30px">La clase pasada terminamos con un equipo de agentes manejando la planta. Hoy damos vuelta la pregunta: <b style="color:var(--carta)">¿cómo controla todo eso una persona?</b></p>
+  <aside class="nota"><h4>+0:30 · Escalera (1 min)</h4>Recorré rápido los escalones. Remate: «un agente que actúa sin que nadie pueda ver qué hizo no se puede usar en una planta». Eso es el tablero hoy.</aside>
+</section>
+
+<!-- 3 · CINCO AÑOS -->
+<section class="slide" data-sec="Apertura">
+  <div class="eyebrow">Cinco años de BI · <b>micro-video 1</b></div>
+  <h2>Del tablero armado a mano <em>al chat</em></h2>
+  <div class="grid5" style="margin-top:20px">
+    <div class="card"><div class="k">2021</div><h3>El tablero</h3><p>Power BI, Tableau, Qlik. Si tu pregunta no estaba, pedías otro.</p></div>
+    <div class="card"><div class="k">2022–2023</div><h3>El asistente adentro</h3><p>ChatGPT; Microsoft presenta Fabric y Copilot para Power BI.</p></div>
+    <div class="card"><div class="k">2024</div><h3>Habla primero</h3><p>Tableau Pulse te avisa qué métrica cambió y por qué.</p></div>
+    <div class="card"><div class="k">2025</div><h3>Los agentes</h3><p>Tableau Next, Looker con Gemini: preguntás y el agente arma la consulta.</p></div>
+    <div class="card" style="border-color:var(--marea)"><div class="k" style="color:var(--marea)">2026</div><h3>El chat al frente</h3><p>Power BI pasa su asistente al Copilot general de Microsoft.</p></div>
+  </div>
+  <p class="frase" style="margin-top:34px;font-size:40px">¿Murió el tablero? No: <span style="color:var(--langostino)">cambió de lugar.</span> Lo que no cambió: <span style="color:var(--marea)">datos bien cargados y bien definidos.</span></p>
+  <div class="fuente">Microsoft, Build 2023 · Tableau, 22/02/2024 · Salesforce, 15/04/2025 · Google Cloud, 14/11/2025 · Microsoft Learn, dic. 2026</div>
+  <aside class="nota"><h4>+1:30 · Cinco años (1,5 min)</h4>No detalles cada hito: está en el micro-video 1. Si sale el «Power BI murió», matizá: el producto sigue; lo que cambió es la puerta de entrada. Dejá picando que Damián va a mostrar justamente las dos cosas: el tablero y el chat.</aside>
+</section>
+
+<!-- 4 · INDICADOR UMBRAL ACCIÓN -->
+<section class="slide" data-sec="Apertura">
+  <div class="eyebrow">Lo que hace útil a un tablero · <b>micro-video 2 y simulador</b></div>
+  <h2>Indicador, umbral <em>y acción</em></h2>
+  <div class="cols" style="margin-top:12px">
+    <div class="col" style="flex:1.1">
+      <div class="grid3">
+        <div class="regla" style="min-height:220px;border-top-color:var(--transito)"><div class="n">01</div><div class="t">Indicador</div><div class="e">Qué mirar.</div></div>
+        <div class="regla" style="min-height:220px"><div class="n">02</div><div class="t">Umbral</div><div class="e">Cuándo preocuparse.</div></div>
+        <div class="regla" style="min-height:220px;border-top-color:var(--langostino)"><div class="n">03</div><div class="t">Acción</div><div class="e">Qué hacer y quién.</div></div>
+      </div>
+      <p class="sub" style="margin-top:22px">Si nadie hace nada distinto después de mirarlo, <b style="color:var(--carta)">es decoración</b>.</p>
+    </div>
+    <div class="col">
+      <div class="dato"><div class="n">131 de 200</div><div class="t">descargas en alarma con el umbral de ±5 % entre lo declarado y lo pesado. <b>Cuando todo es alarma, nadie la mira.</b></div><div class="c">Planta del curso (Fishy), jul–sep 2026 · datos didácticos</div></div>
+      <div class="card" style="margin-top:16px;border-left:6px solid var(--boya)"><p>Y el ranking por cantidad acusa al barco que <b>más descarga</b>. Por tasa, queda 4.º de 5.</p></div>
+    </div>
+  </div>
+  <aside class="nota"><h4>+3:00 · Indicador, umbral, acción (1,5 min)</h4>El dato es real de Fishy (Crimen del Golfo 02). Invitá a jugar con el simulador «¿Tablero o ruido?» después de la clase: el reto es dejar 2 alarmas por semana o menos.</aside>
+</section>
+
+<!-- 5 · CINCO PREGUNTAS -->
+<section class="slide" data-sec="Puente">
+  <div class="eyebrow">Para mirar lo que viene · <b>micro-video 4</b></div>
+  <h2>Antes de creerle <em>a un número</em></h2>
+  <div class="grid5" style="margin-top:10px">
+    <div class="dato"><div class="n">1</div><div class="t">¿De qué <b>tabla</b> salió?</div></div>
+    <div class="dato"><div class="n">2</div><div class="t">¿Qué <b>definición</b> usó?</div></div>
+    <div class="dato"><div class="n">3</div><div class="t">¿Coincide con algo que <b>ya sé</b>?</div></div>
+    <div class="dato"><div class="n">4</div><div class="t">¿En qué <b>hora o período</b> está el dato?</div></div>
+    <div class="dato"><div class="n">5</div><div class="t">¿<b>Quién decidió</b>: una persona o un agente?</div></div>
+  </div>
+  <div class="card" style="margin-top:28px;border-left:6px solid var(--boya)"><div class="k">Mientras mirás el caso de Damián</div><p style="font-size:25px">Valen igual para un <b>tablero</b> que para un <b>chat</b> que te da las métricas. Las herramientas cambian todos los años; estas preguntas, no.</p></div>
+  <aside class="nota"><h4>+4:30 · Cinco preguntas (1 min)</h4>Son las de auditor de la C8, llevadas a los datos. No anticipes lo que va a mostrar Damián ni lo evalúes: dejá las preguntas planteadas.</aside>
+</section>
+
+<!-- 6 · EN EL AULA -->
+<section class="slide" data-sec="Puente">
+  <div class="eyebrow">En el aula · <b>sección de la Clase 9</b></div>
+  <h2>Para antes o después <em>del encuentro</em></h2>
+  <div class="grid4" style="margin-top:6px">
+    <div><div class="video" data-yt="SDcIOF7vI34" title="1 · Del tablero al chat"></div></div>
+    <div><div class="video" data-yt="qtyNHhrejVg" title="2 · Un tablero que sirve"></div></div>
+    <div><div class="video" data-yt="mOsjk4pq--M" title="3 · Preguntarle a los datos"></div></div>
+    <div><div class="video" data-yt="YKf6OnPldrQ" title="4 · Auditar la respuesta"></div></div>
+  </div>
+  <div class="card" style="margin-top:26px;border-left:6px solid var(--marea)"><div class="k">🧪 Simulador · ¿Tablero o ruido?</div><p style="font-size:25px">Sos el jefe de muelle: elegí el umbral de alarma con las 200 descargas de la planta del curso. <b>Reto:</b> 2 alarmas por semana o menos, y explicá qué indicador pondrías en su lugar.</p></div>
+  <aside class="nota"><h4>+5:30 · En el aula (30 s)</h4>Cuatro micro-videos de 1:30 a 2 min y el simulador, al final de la sección 9. No los reproduzcas en clase.</aside>
+</section>
+
+<!-- 7 · PASE -->
+<section class="slide seccion" data-sec="Puente">
+  <div class="eyebrow">El caso de punta a punta</div>
+  <p class="frase" style="font-size:78px;margin-top:120px">Del dato al tablero y al chat,<br><span style="color:var(--boya)">con Damián Giacone.</span></p>
+  <p class="lead" style="margin-top:50px">BI con lo que tenés a mano, y la IA que te da las métricas cuando se las pedís.</p>
+  <div class="num">9</div>
+  <aside class="nota"><h4>+6:00 · Pase</h4>Dejala proyectada mientras Damián comparte pantalla. No nombres a Marina ni anticipes la demo: que la presente él.</aside>
+</section>
+
+<!-- 8 · BIBLIOGRAFÍA -->
+<section class="slide" data-sec="Cierre">
+  <div class="eyebrow">Fuentes de esta apertura</div>
+  <h2>Bibliografía</h2>
+  <ul class="biblio" style="margin-top:0;columns:2;column-gap:40px">
+    <li>Microsoft (2023, mayo). <i>Introducing Microsoft Fabric and Copilot in Microsoft Power BI</i>. Blog de Power BI, Build 2023.</li>
+    <li>Tableau (2024, 22 de febrero). Versión 2024.1: disponibilidad general de Tableau Pulse.</li>
+    <li>Salesforce Newsroom (2025, 15 de abril). Anuncio de Tableau Next.</li>
+    <li>Google Cloud Blog (2025, 14 de noviembre). <i>Looker Conversational Analytics now GA</i>.</li>
+    <li>Microsoft Learn (2026, diciembre). Retiro del Copilot independiente de Power BI (15/01/2027); Microsoft Copilot en Power BI y Fabric (preview).</li>
+    <li>Gartner (2025, 26 de agosto). Predicción: hasta el 40 % de las apps empresariales con agentes de tarea a fines de 2026.</li>
+    <li>Material del curso: micro-videos de la Clase 9, simulador <b>c9_tablero_ruido</b> y Crimen del Golfo 02. Planta simulada «Fishy»: datos didácticos.</li>
+  </ul>
+  <aside class="nota"><h4>Bibliografía</h4>No se proyecta salvo que pregunten.</aside>
+</section>
+
+</div></div>
+
+<div class="hud"><i id="barra"></i></div>
+<div class="contador" id="contador"></div>
+<div class="nav"><button type="button" id="bAnt" aria-label="Anterior">←</button><button type="button" id="bSig" aria-label="Siguiente">→</button><button type="button" id="bFull">F · pantalla completa</button><button type="button" id="bNotas">N · notas</button></div>
+<div class="notas" id="notas" aria-live="polite"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')], lienzo=document.getElementById('lienzo');
+slides.forEach(sl=>{ if(sl.dataset.sinMarca!==undefined) return; const m=document.createElement('div'); m.className='marca'; m.setAttribute('aria-hidden','true');
+  m.innerHTML='<span><img src="../../branding/utn_frch.png" alt=""></span><span><img src="../../branding/pesquerosenia.png" alt=""></span>'; sl.appendChild(m); });
+let i=0;
+function escalar(){ const s=Math.min(innerWidth/1600, innerHeight/900); lienzo.style.transform=`scale(${s})`; }
+function ir(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('activa',k===i));
+  document.getElementById('barra').style.width=(100*(i+1)/slides.length)+'%';
+  document.getElementById('contador').textContent=`${slides[i].dataset.sec||''} · ${i+1} / ${slides.length}`;
+  const nota=slides[i].querySelector('aside.nota'); document.getElementById('notas').innerHTML=nota?nota.innerHTML:'';
+  if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+}
+function full(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+function notas(){ document.getElementById('notas').classList.toggle('show'); }
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();ir(i+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();ir(i-1);}
+  else if(e.key==='Home') ir(0); else if(e.key==='End') ir(slides.length-1);
+  else if(e.key==='f'||e.key==='F') full(); else if(e.key==='n'||e.key==='N') notas();
+});
+let x0=null; addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{ if(x0===null) return; const d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>50) ir(i+(d<0?1:-1)); x0=null; });
+document.getElementById('bAnt').onclick=()=>ir(i-1); document.getElementById('bSig').onclick=()=>ir(i+1);
+document.getElementById('bFull').onclick=full; document.getElementById('bNotas').onclick=notas;
+addEventListener('resize',escalar); escalar();
+ir((parseInt(location.hash.slice(1))||1)-1);
+</script>
+<script>
+document.querySelectorAll('.video').forEach(v=>{ const id=v.dataset.yt;
+  v.style.backgroundImage=`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+  v.insertAdjacentHTML('beforeend',`<div class="play" aria-hidden="true"></div><div class="rot">▶ ${v.title} · <a href="https://youtu.be/${id}" target="_blank" rel="noopener">abrir en YouTube ↗</a></div>`);
+  v.addEventListener('click',e=>{ if(e.target.tagName==='A'||v.querySelector('iframe')) return;
+    v.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`); });
+});
+addEventListener('keydown',()=>setTimeout(()=>document.querySelectorAll('.slide:not(.activa) .video iframe').forEach(f=>f.remove()),0));
+
+
+
+</script>
+</body>
+</html>
