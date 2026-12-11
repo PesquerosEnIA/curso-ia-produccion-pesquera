@@ -53,7 +53,7 @@ ul.lista li::before{content:"";position:absolute;left:4px;top:13px;width:12px;he
 .tag.v{border-color:var(--marea);color:var(--marea)} .tag.a{border-color:var(--boya);color:var(--boya)} .tag.r{border-color:var(--langostino);color:var(--langostino)}
 .pie{position:absolute;left:90px;right:90px;bottom:26px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:15px;color:#6b7c84;letter-spacing:.08em}
 svg text{font-family:'IBM Plex Mono',monospace}
-svg .arch text{font-family:'Archivo',sans-serif}
+svg .arch text,svg text.arch{font-family:'Archivo',sans-serif}
 .fuente{position:absolute;right:90px;bottom:52px;font-family:'IBM Plex Mono',monospace;font-size:15px;color:#6b7c84;text-align:right;max-width:900px}
 .seccion{background:linear-gradient(135deg,#0E2C3D,#07161F 60%)}
 .seccion .num{font-family:'Archivo Black',sans-serif;font-size:260px;line-height:.8;color:rgba(240,180,65,.14);position:absolute;right:80px;bottom:40px}
@@ -136,22 +136,30 @@ aside.nota{display:none}
     <text x="710" y="86" text-anchor="middle" fill="#F0B441" font-size="18">LA PERSONA EN EL MEDIO</text>
   </svg>
   <div class="pie"><span>Damián Giacone · apertura: Ariel Giamportone</span><span>11/12/2026 · 18:00</span></div>
-  <aside class="nota"><h4>+0:00 · Apertura (30 s)</h4>«Abro yo con unos once minutos para unir con la clase de agentes; la clase es de Damián.» Teclas: <b>→</b> avanzar · <b>F</b> pantalla completa · <b>N</b> notas.</aside>
+  <aside class="nota"><h4>+0:00 · Apertura (30 s)</h4>«Abro yo con unos trece minutos para unir con la clase de agentes; la clase es de Damián.» Teclas: <b>→</b> avanzar · <b>F</b> pantalla completa · <b>N</b> notas.</aside>
 </section>
 
-<!-- 2 · DÓNDE ESTAMOS -->
+<!-- 2 · CIRCUITO -->
 <section class="slide" data-sec="Apertura">
-  <div class="eyebrow">Dónde estamos</div>
-  <h2>Cada clase, <em>un escalón</em></h2>
-  <div class="grid5" style="margin-top:26px">
-    <div class="regla" style="min-height:300px;border-top-color:var(--transito)"><div class="n">C4 · C5</div><div class="t">Describir</div><div class="e">Sensores, datos y el viaje del dato.</div></div>
-    <div class="regla" style="min-height:300px;border-top-color:var(--transito)"><div class="n">C6</div><div class="t">Predecir</div><div class="e">Modelos y el umbral como decisión.</div></div>
-    <div class="regla" style="min-height:300px;border-top-color:var(--transito)"><div class="n">C7</div><div class="t">Ver</div><div class="e">La cámara en la línea.</div></div>
-    <div class="regla" style="min-height:300px;border-top-color:var(--langostino)"><div class="n">C8</div><div class="t">Actuar</div><div class="e">Agentes que perciben, deciden y actúan.</div></div>
-    <div class="regla" style="min-height:300px;border-top-color:var(--marea);background:#164055"><div class="n">C9 · HOY</div><div class="t" style="color:var(--marea)">Mirar y decidir</div><div class="e"><b>Qué pasó, por qué y quién decidió.</b></div></div>
+  <div class="eyebrow">Dónde estamos · <b>el circuito del curso</b></div>
+  <h2>De la clase 1 a hoy, <em>un circuito</em></h2>
+  <svg width="1600" height="740" viewBox="0 140 1600 740" style="position:absolute;left:0;top:160px" aria-label="Circuito del curso: de la clase 1 a la 9, y la IA en cada tramo"><defs><marker id="fl" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F0B441"/></marker></defs><circle cx="800" cy="545" r="235" fill="none" stroke="rgba(239,230,210,.18)" stroke-width="6"/><path d="M849.0 315.2 A235 235 0 0 1 910.2 337.4" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M985.3 400.4 A235 235 0 0 1 1017.8 456.8" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M1034.9 553.3 A235 235 0 0 1 1023.5 617.5" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M974.6 702.3 A235 235 0 0 1 924.6 744.2" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M832.6 777.7 A235 235 0 0 1 767.4 777.7" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M675.4 744.2 A235 235 0 0 1 625.4 702.3" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M576.5 617.5 A235 235 0 0 1 565.1 553.3" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M582.2 456.8 A235 235 0 0 1 614.7 400.4" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M689.8 337.4 A235 235 0 0 1 751.0 315.2" fill="none" stroke="#F0B441" stroke-width="6" marker-end="url(#fl)"/><circle cx="800.0" cy="310.0" r="34" fill="#0E2C3D" stroke="#6FA8DC" stroke-width="3"/><text x="800.0" y="318.0" text-anchor="middle" font-size="21" font-weight="700" fill="#6FA8DC" class="arch">C1</text><text x="800.0" y="212.0" text-anchor="middle" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">El dato como activo</text><text x="800.0" y="238.0" text-anchor="middle" font-size="15.5" fill="#B9AE96">La operación ya es una fábrica</text><text x="800.0" y="258.0" text-anchor="middle" font-size="15.5" fill="#B9AE96">de datos</text><circle cx="951.1" cy="365.0" r="34" fill="#0E2C3D" stroke="#6FA8DC" stroke-width="3"/><text x="951.1" y="373.0" text-anchor="middle" font-size="21" font-weight="700" fill="#6FA8DC" class="arch">C2</text><text x="1003.1" y="359.0" text-anchor="start" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Entender la IA</text><text x="1003.1" y="385.0" text-anchor="start" font-size="15.5" fill="#B9AE96">Modelos de lenguaje y</text><text x="1003.1" y="405.0" text-anchor="start" font-size="15.5" fill="#B9AE96">multimodales: leen texto,</text><text x="1003.1" y="425.0" text-anchor="start" font-size="15.5" fill="#B9AE96">imágenes y audio</text><circle cx="1031.4" cy="504.2" r="34" fill="#0E2C3D" stroke="#6FA8DC" stroke-width="3"/><text x="1031.4" y="512.2" text-anchor="middle" font-size="21" font-weight="700" fill="#6FA8DC" class="arch">C3</text><text x="1083.4" y="498.2" text-anchor="start" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Pedir bien</text><text x="1083.4" y="524.2" text-anchor="start" font-size="15.5" fill="#B9AE96">Asistentes con herramientas:</text><text x="1083.4" y="544.2" text-anchor="start" font-size="15.5" fill="#B9AE96">consultan datos, no solo</text><text x="1083.4" y="564.2" text-anchor="start" font-size="15.5" fill="#B9AE96">conversan</text><circle cx="1003.5" cy="662.5" r="34" fill="#0E2C3D" stroke="#48B39C" stroke-width="3"/><text x="1003.5" y="670.5" text-anchor="middle" font-size="21" font-weight="700" fill="#48B39C" class="arch">C4</text><text x="1055.5" y="656.5" text-anchor="start" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Capturar</text><text x="1055.5" y="682.5" text-anchor="start" font-size="15.5" fill="#B9AE96">La IA lee partes, fotos y</text><text x="1055.5" y="702.5" text-anchor="start" font-size="15.5" fill="#B9AE96">sensores que antes se tipeaban</text><circle cx="880.4" cy="765.8" r="34" fill="#0E2C3D" stroke="#48B39C" stroke-width="3"/><text x="880.4" y="773.8" text-anchor="middle" font-size="21" font-weight="700" fill="#48B39C" class="arch">C5</text><text x="932.4" y="759.8" text-anchor="start" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Ordenar · ETL</text><text x="932.4" y="785.8" text-anchor="start" font-size="15.5" fill="#B9AE96">Agentes de datos limpian,</text><text x="932.4" y="805.8" text-anchor="start" font-size="15.5" fill="#B9AE96">normalizan y cargan</text><circle cx="719.6" cy="765.8" r="34" fill="#0E2C3D" stroke="#F0B441" stroke-width="3"/><text x="719.6" y="773.8" text-anchor="middle" font-size="21" font-weight="700" fill="#F0B441" class="arch">C6</text><text x="667.6" y="759.8" text-anchor="end" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Predecir</text><text x="667.6" y="785.8" text-anchor="end" font-size="15.5" fill="#B9AE96">Modelos más capaces y más</text><text x="667.6" y="805.8" text-anchor="end" font-size="15.5" fill="#B9AE96">baratos de entrenar</text><circle cx="596.5" cy="662.5" r="34" fill="#0E2C3D" stroke="#F0B441" stroke-width="3"/><text x="596.5" y="670.5" text-anchor="middle" font-size="21" font-weight="700" fill="#F0B441" class="arch">C7</text><text x="544.5" y="656.5" text-anchor="end" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Ver</text><text x="544.5" y="682.5" text-anchor="end" font-size="15.5" fill="#B9AE96">Visión en tiempo real con</text><text x="544.5" y="702.5" text-anchor="end" font-size="15.5" fill="#B9AE96">modelos preentrenados</text><circle cx="568.6" cy="504.2" r="34" fill="#0E2C3D" stroke="#E8623A" stroke-width="3"/><text x="568.6" y="512.2" text-anchor="middle" font-size="21" font-weight="700" fill="#E8623A" class="arch">C8</text><text x="516.6" y="498.2" text-anchor="end" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Actuar</text><text x="516.6" y="524.2" text-anchor="end" font-size="15.5" fill="#B9AE96">Agentes que usan herramientas;</text><text x="516.6" y="544.2" text-anchor="end" font-size="15.5" fill="#B9AE96">MCP como enchufe común</text><circle cx="648.9" cy="365.0" r="40" fill="#164055" stroke="#E8623A" stroke-width="5"/><text x="648.9" y="373.0" text-anchor="middle" font-size="24" font-weight="700" fill="#E8623A" class="arch">C9</text><text x="590.9" y="359.0" text-anchor="end" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Mirar y decidir</text><text x="590.9" y="385.0" text-anchor="end" font-size="15.5" fill="#B9AE96">BI conversacional y agentes</text><text x="590.9" y="405.0" text-anchor="end" font-size="15.5" fill="#B9AE96">siempre activos</text><text x="800" y="509" text-anchor="middle" font-size="32" font-weight="700" fill="#F0B441" class="arch">El dato vuelve</text><text x="800" y="545" text-anchor="middle" font-size="17" fill="#EFE6D2">cada decisión genera datos nuevos</text><text x="800" y="569" text-anchor="middle" font-size="17" fill="#EFE6D2">y el circuito vuelve a empezar</text><text x="800" y="609" text-anchor="middle" font-size="16" fill="#48B39C">la IA acelera cada tramo</text></svg>
+  <aside class="nota"><h4>+0:30 · El circuito (1,5 min)</h4>Recorrelo en sentido horario: arrancamos en la clase 1 con el dato como activo; capturamos (4), ordenamos con el ETL (5), predijimos (6), vimos (7), actuamos con agentes (8) y hoy miramos y decidimos (9). El punto: <b>no es una escalera, es un circuito</b>. Lo que se decide en el tablero genera datos nuevos que vuelven a entrar. Debajo de cada estación, lo que la IA cambió en ese tramo desde 2021; el detalle va en la diapositiva siguiente. C2, C3, C5 y C7 fueron clases de Damián.</aside>
+</section>
+
+<!-- 2b · 2021 VS HOY -->
+<section class="slide" data-sec="Apertura">
+  <div class="eyebrow">Qué cambió en cada tramo · <b>2021 → hoy</b></div>
+  <h2>Lo que la IA <em>le sumó al circuito</em></h2>
+  <div class="grid2" style="margin-top:10px;grid-template-columns:1fr 1fr;gap:18px">
+    <div class="card"><div class="k">Capturar · 2021</div><p>Partes de pesca y planillas tipeados a mano.</p><div class="k" style="margin-top:10px;color:var(--marea)">Hoy</div><p>Modelos multimodales leen fotos de partes, planillas y documentos.</p></div>
+    <div class="card"><div class="k">Ordenar (ETL) · 2021</div><p>Scripts a medida para cada fuente; un nombre de especie distinto en cada sistema.</p><div class="k" style="margin-top:10px;color:var(--marea)">Hoy</div><p>Agentes de datos proponen el mapeo, limpian y documentan. La persona define y controla.</p></div>
+    <div class="card"><div class="k">Conectar · 2021</div><p>Una integración a medida por sistema.</p><div class="k" style="margin-top:10px;color:var(--marea)">Hoy</div><p><b>MCP</b>, un enchufe común entre la IA y los datos: lo lanzó Anthropic en nov. 2024 y desde dic. 2025 lo gobierna la Agentic AI Foundation (Linux Foundation).</p></div>
+    <div class="card"><div class="k">Mirar y decidir · 2021</div><p>Tablero armado a mano; pregunta nueva = días.</p><div class="k" style="margin-top:10px;color:var(--marea)">Hoy</div><p>BI conversacional (Looker con Gemini, nov. 2025) y agentes <b>siempre activos</b>: OpenAI Dots (sep. 2026) trabaja en segundo plano con su propia computadora en la nube.</p></div>
   </div>
-  <p class="sub" style="margin-top:30px">La clase pasada terminamos con un equipo de agentes manejando la planta. Hoy damos vuelta la pregunta: <b style="color:var(--carta)">¿cómo controla todo eso una persona?</b></p>
-  <aside class="nota"><h4>+0:30 · Escalera (1 min)</h4>Recorré rápido los escalones. Remate: «un agente que actúa sin que nadie pueda ver qué hizo no se puede usar en una planta». Eso es el tablero hoy.</aside>
+  <p class="sub" style="margin-top:20px">Lo que no cambió: <b style="color:var(--carta)">datos bien definidos y alguien que responde</b> por cada decisión.</p>
+  <div class="fuente">Anthropic, 25/11/2024 · Linux Foundation / AAIF, dic. 2025 · Google Cloud, 14/11/2025 · OpenAI DevDay, 29/09/2026 (NBC News)</div>
+  <aside class="nota"><h4>+2:00 · 2021 → hoy (1,5 min)</h4>Cuatro tramos del circuito, antes y ahora. MCP es el mismo estándar con el que los notebooks del curso hablan con Fishy. Dots: agentes de OpenAI que siguen trabajando cuando cerrás el chat; salieron en septiembre, con acceso limitado y con críticas por seguridad: mencionalo como tendencia, no como recomendación.</aside>
 </section>
 
 <!-- 4 · INDICADOR UMBRAL ACCIÓN -->
@@ -172,7 +180,7 @@ aside.nota{display:none}
       <div class="card" style="margin-top:16px;border-left:6px solid var(--boya)"><p>Y el ranking por cantidad acusa al barco que <b>más descarga</b>. Por tasa, queda 4.º de 5.</p></div>
     </div>
   </div>
-  <aside class="nota"><h4>+1:30 · Cuando todo es alarma (1,5 min)</h4>Damián va a desarrollar «del dato a la acción»: acá solo mostrá el ejemplo con datos reales, sin explicar el concepto completo. El dato es real de Fishy (Crimen del Golfo 02). Invitá a jugar con el simulador «¿Tablero o ruido?» después de la clase: el reto es dejar 2 alarmas por semana o menos.</aside>
+  <aside class="nota"><h4>+3:30 · Cuando todo es alarma (1,5 min)</h4>Damián va a desarrollar «del dato a la acción»: acá solo mostrá el ejemplo con datos reales, sin explicar el concepto completo. El dato es real de Fishy (Crimen del Golfo 02). Invitá a jugar con el simulador «¿Tablero o ruido?» después de la clase: el reto es dejar 2 alarmas por semana o menos.</aside>
 </section>
 
 <!-- 4b · YA FUNCIONA -->
@@ -200,7 +208,7 @@ aside.nota{display:none}
     </div>
   </div>
   <p class="sub" style="margin-top:22px">Lo común: un <b style="color:var(--carta)">indicador claro</b>, alguien que <b style="color:var(--carta)">actúa</b> y la posibilidad de <b style="color:var(--carta)">ver de dónde salió</b> el dato.</p>
-  <aside class="nota"><h4>+3:00 · Ya funciona (1,5 min)</h4>Mowi: una sala con pantallas controla la alimentación de 18 centros; Gorsten logró la mejor conversión de la empresa (1,002 kg de alimento por kg de salmón, contra 1,17 de promedio). Ojo: la nota no separa cuánto se debe al tablero y cuánto al manejo del centro. GFW: el dato «+400 sanciones» es de todo su trabajo de monitoreo, no de un solo tablero. Shippy: lo vieron en la C8; es el mismo salto del tablero al chat.</aside>
+  <aside class="nota"><h4>+5:00 · Ya funciona (1,5 min)</h4>Mowi: una sala con pantallas controla la alimentación de 18 centros; Gorsten logró la mejor conversión de la empresa (1,002 kg de alimento por kg de salmón, contra 1,17 de promedio). Ojo: la nota no separa cuánto se debe al tablero y cuánto al manejo del centro. GFW: el dato «+400 sanciones» es de todo su trabajo de monitoreo, no de un solo tablero. Shippy: lo vieron en la C8; es el mismo salto del tablero al chat.</aside>
 </section>
 
 <!-- 4b2 · VIDEOS -->
@@ -218,7 +226,7 @@ aside.nota{display:none}
     </div>
   </div>
   <div class="fuente">Global Fishing Watch (YouTube, 16/02/2023) · Google Cloud (YouTube, 12/11/2025)</div>
-  <aside class="nota"><h4>+4:30 · Verlo andando (2 min)</h4>No los pases enteros: un minuto del de Global Fishing Watch (está en castellano) alcanza para que vean el mapa y los filtros. El de Looker está en inglés: activá subtítulos automáticos en castellano y mostrá el primer minuto, o contalo vos. Remarcá la palabra «capa semántica» (micro-video 3). Si la clase viene justa de tiempo, saltá esta diapositiva y dejá los videos para el aula.</aside>
+  <aside class="nota"><h4>+6:30 · Verlo andando (2 min)</h4>No los pases enteros: un minuto del de Global Fishing Watch (está en castellano) alcanza para que vean el mapa y los filtros. El de Looker está en inglés: activá subtítulos automáticos en castellano y mostrá el primer minuto, o contalo vos. Remarcá la palabra «capa semántica» (micro-video 3). Si la clase viene justa de tiempo, saltá esta diapositiva y dejá los videos para el aula.</aside>
 </section>
 
 <!-- 4c · ARGENTINA -->
@@ -240,7 +248,7 @@ aside.nota{display:none}
       </div>
     </div>
   </div>
-  <aside class="nota"><h4>+6:30 · Argentina (1,5 min)</h4>Mensaje: el dato público ya existe y hay tableros abiertos. Lo que diferencia a una empresa es conectar su propio dato (descargas, frío, calidad) con una decisión. Invitá a abrir el tablero del OSPA después de clase.</aside>
+  <aside class="nota"><h4>+8:30 · Argentina (1,5 min)</h4>Mensaje: el dato público ya existe y hay tableros abiertos. Lo que diferencia a una empresa es conectar su propio dato (descargas, frío, calidad) con una decisión. Invitá a abrir el tablero del OSPA después de clase.</aside>
 </section>
 
 <!-- 4d · TENDENCIA -->
@@ -253,7 +261,7 @@ aside.nota{display:none}
     <div class="dato"><div class="n" style="color:var(--langostino)">+40 %</div><div class="t">de los proyectos de agentes se cancelarían antes de fines de 2027, por costos, valor poco claro o falta de controles. <b>Predicción.</b></div><div class="c">Gartner, 25/06/2025</div></div>
   </div>
   <div class="card" style="margin-top:24px;border-left:6px solid var(--boya)"><p style="font-size:25px">La puerta de entrada pasa del tablero al chat, pero <b>el que no puede auditar lo que le responden, no lo puede usar</b>. Por eso la próxima diapositiva.</p></div>
-  <aside class="nota"><h4>+8:00 · Tendencia (1,5 min)</h4>Damián después cuenta cuatro tendencias (BI conversacional, capa semántica, agentes de datos, del tablero a la acción) sin cifras: acá ponés los números, no las desarrolles. Dos predicciones de Gartner que tiran para lados opuestos: muchas apps van a traer agentes, y muchos proyectos de agentes se van a caer. Lo que separa a unos de otros es lo de la clase 8 y lo de hoy: datos claros, controles y alguien que responde. El 88 % de McKinsey es de encuestados, no de empresas.</aside>
+  <aside class="nota"><h4>+10:00 · Tendencia (1,5 min)</h4>Damián después cuenta cuatro tendencias (BI conversacional, capa semántica, agentes de datos, del tablero a la acción) sin cifras: acá ponés los números, no las desarrolles. Dos predicciones de Gartner que tiran para lados opuestos: muchas apps van a traer agentes, y muchos proyectos de agentes se van a caer. Lo que separa a unos de otros es lo de la clase 8 y lo de hoy: datos claros, controles y alguien que responde. El 88 % de McKinsey es de encuestados, no de empresas.</aside>
 </section>
 
 <!-- 5 · CINCO PREGUNTAS -->
@@ -268,7 +276,7 @@ aside.nota{display:none}
     <div class="dato"><div class="n">5</div><div class="t">¿<b>Quién decidió</b>: una persona o un agente?</div></div>
   </div>
   <div class="card" style="margin-top:28px;border-left:6px solid var(--boya)"><div class="k">Mientras mirás el caso de Damián</div><p style="font-size:25px">Valen igual para un <b>tablero</b> que para un <b>chat</b> que te da las métricas. Las herramientas cambian todos los años; estas preguntas, no. Te van a servir para la pregunta con la que cierra Damián: <b>¿cómo sé que lo que me dijo es verdad?</b></p></div>
-  <aside class="nota"><h4>+9:30 · Cinco preguntas (1 min)</h4>Son las de auditor de la C8, llevadas a los datos. No anticipes lo que va a mostrar Damián ni lo evalúes: dejá las preguntas planteadas.</aside>
+  <aside class="nota"><h4>+11:30 · Cinco preguntas (1 min)</h4>Son las de auditor de la C8, llevadas a los datos. No anticipes lo que va a mostrar Damián ni lo evalúes: dejá las preguntas planteadas.</aside>
 </section>
 
 <!-- 6 · EN EL AULA -->
@@ -282,7 +290,7 @@ aside.nota{display:none}
     <div><div class="video" data-yt="YKf6OnPldrQ" title="4 · Auditar la respuesta"></div></div>
   </div>
   <div class="card" style="margin-top:26px;border-left:6px solid var(--marea)"><div class="k">🧪 Simulador · ¿Tablero o ruido?</div><p style="font-size:25px">Sos el jefe de muelle: elegí el umbral de alarma con las 200 descargas de la planta del curso. <b>Reto:</b> 2 alarmas por semana o menos, y explicá qué indicador pondrías en su lugar.</p></div>
-  <aside class="nota"><h4>+10:30 · En el aula (30 s)</h4>Cuatro micro-videos de 1:30 a 2 min y el simulador, al final de la sección 9. No los reproduzcas en clase.</aside>
+  <aside class="nota"><h4>+12:30 · En el aula (30 s)</h4>Cuatro micro-videos de 1:30 a 2 min y el simulador, al final de la sección 9. No los reproduzcas en clase.</aside>
 </section>
 
 <!-- 7 · PASE -->
@@ -291,7 +299,7 @@ aside.nota{display:none}
   <p class="frase" style="font-size:78px;margin-top:120px">Del dato al tablero y al chat,<br><span style="color:var(--boya)">con Damián Giacone.</span></p>
   <p class="lead" style="margin-top:50px">BI con lo que tenés a mano, y la IA que te da las métricas cuando se las pedís.</p>
   <div class="num">9</div>
-  <aside class="nota"><h4>+11:00 · Pase</h4>Dejala proyectada mientras Damián comparte pantalla. No nombres a Marina ni anticipes la demo: que la presente él.</aside>
+  <aside class="nota"><h4>+13:00 · Pase</h4>Dejala proyectada mientras Damián comparte pantalla. No nombres a Marina ni anticipes la demo: que la presente él.</aside>
 </section>
 
 <!-- 8 · BIBLIOGRAFÍA -->
@@ -306,6 +314,10 @@ aside.nota{display:none}
     <li>Dirección de Planificación Pesquera (2025). Informe DPP N.° 6/2025: distribución espacial de los desembarques de la flota comercial argentina en 2024.</li>
     <li>Datos Argentina (datos.gob.ar). Desembarques de captura marítima por flota, puerto, especie y mes, desde 1989.</li>
     <li>Foro para la Conservación del Mar Patagónico (2025, 14 de agosto). OSPA y el Foro promueven la transparencia en la pesca con nuevas herramientas públicas e interactivas.</li>
+    <li>Anthropic (2024, 25 de noviembre). <i>Introducing the Model Context Protocol</i>.</li>
+    <li>Linux Foundation (2025, diciembre). Creación de la Agentic AI Foundation (AAIF) con MCP como proyecto fundacional.</li>
+    <li>Google Cloud Blog (2025, 14 de noviembre). <i>Looker Conversational Analytics now GA</i>.</li>
+    <li>NBC News (2026, septiembre). <i>OpenAI launches Dots AI agents amid safety questions</i>.</li>
     <li>Global Fishing Watch (2023, 16 de febrero). <i>Portal Marine Manager de Global Fishing Watch</i> [video]. YouTube.</li>
     <li>Google Cloud (2025, 12 de noviembre). <i>Looker Conversational Analytics – The intelligent evolution of BI</i> [video]. YouTube.</li>
     <li>McKinsey &amp; Company (2025). <i>The state of AI in 2025</i>.</li>
