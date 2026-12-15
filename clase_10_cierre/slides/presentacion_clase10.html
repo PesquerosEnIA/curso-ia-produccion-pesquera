@@ -138,6 +138,8 @@ ul.lista.yasi li{font-size:27px;margin:18px 0}
 .grid2 .card p{font-size:24px}
 .grid2 .card h3{font-size:30px}
 a{color:var(--boya)}
+video.clip{cursor:zoom-in;background:#07161F}
+video.clip.grande{position:fixed;left:90px;top:50px;width:1420px;height:799px;z-index:20;cursor:zoom-out;box-shadow:0 0 0 2000px rgba(3,9,13,.85)}
 .tb{font:700 22px 'Archivo',sans-serif;background:var(--sonda);color:var(--carta);border:1px solid var(--linea2);border-radius:12px;padding:10px 18px;cursor:pointer}
 .tb:hover{border-color:var(--boya)}
 .timer.fin .tdig{color:var(--langostino)}
@@ -211,10 +213,10 @@ a{color:var(--boya)}
         <div class="dato"><div class="n" style="font-size:44px">151/161</div><div class="t" style="font-size:18px">buques con cuota tienen actividad AIS identificada</div></div>
       </div>
     </div>
-    <div class="col" style="flex:1.15"><img class="shot" src="img/mararg_serie_total.jpg" alt="Serie de desembarques mensuales 2010-2026 en MarArg" style="margin-top:4px"><img class="shot" src="img/mararg_puertos.jpg" alt="Diez puertos con más desembarques y su variación interanual" style="margin-top:14px"></div>
+    <div class="col" style="flex:1.25"><video class="shot clip" src="img/clip_mararg.mp4" poster="img/clip_mararg_poster.jpg" muted loop playsinline preload="auto" aria-label="Recorrido animado por MarArg: inicio, historia, puertos, especies, flotas, esfuerzo AIS, pronóstico y registro de modelos"></video></div>
   </div>
   <div class="fuente">MarArg v2.1 (README, datos hasta nov. 2026) · MAGyP (datos.gob.ar, CC BY 4.0), SSPyA, Disposición SSPyA 1/2026, Global Fishing Watch</div>
-  <aside class="nota"><h4>+0:05 · MarArg (4 min)</h4>Pregunta: <b>¿cuánto, dónde, de qué especie y con qué flota se descarga, y qué viene?</b> Datos públicos (MAGyP, SSPyA, cuotas CITC, AIS de GFW). Para quién: plantas que planifican materia prima, puertos que miden su dependencia de una especie (Rawson: 98 % langostino), gestores. Demo: <b>mararg.streamlit.app</b> (abrila 10 min antes: duerme). La web de Pages y la API de Render pueden no responder; usá las capturas. No muestres la ficha de concentración de cuota por titular (nombra empresas).</aside>
+  <aside class="nota"><h4>+0:05 · MarArg (4 min) · clic en el clip para agrandarlo</h4>Pregunta: <b>¿cuánto, dónde, de qué especie y con qué flota se descarga, y qué viene?</b> Datos públicos (MAGyP, SSPyA, cuotas CITC, AIS de GFW). Para quién: plantas que planifican materia prima, puertos que miden su dependencia de una especie (Rawson: 98 % langostino), gestores. El clip de la derecha recorre la web en loop (40 s, sin sonido): hablá sobre él. Si querés abrirla en vivo: la web en Pages (arielgiamportone.github.io/MarArg_Navigating_Data_public) o mararg.streamlit.app (despertala antes). No muestres la ficha de concentración de cuota por titular (nombra empresas).</aside>
 </section>
 
 <!-- 6 · LECCIÓN MARARG -->
@@ -248,10 +250,10 @@ a{color:var(--boya)}
       </div>
       <div class="card" style="margin-top:14px;border-left:6px solid var(--marea)"><p style="font-size:19px">Lo que habla es la IA, pero con red: si un hallazgo tiene poco anclaje en el texto, lo marca <b>«baja evidencia»</b>. Describe, no acusa.</p></div>
     </div>
-    <div class="col" style="flex:1.15"><img class="shot" src="img/cfp_informe.jpg" alt="Informe ejecutivo de CFP Audit Intelligence: ciencia, política y realidad"></div>
+    <div class="col" style="flex:1.2"><video class="shot clip" src="img/clip_cfp.mp4" poster="img/clip_cfp_poster.jpg" muted loop playsinline preload="auto" aria-label="Recorrido animado por CFP Audit Intelligence: pregunta, triángulo de auditoría, informe ejecutivo y timeline por especie"></video></div>
   </div>
   <div class="fuente">CFP Audit Intelligence (Trabajo Final de Máster; README y model card del repo público)</div>
-  <aside class="nota"><h4>+0:11 · CFP Audit (4 min)</h4>El triángulo: <b>ciencia</b> (INIDEP, captura biológicamente aceptable) → <b>política</b> (CFP, cuota aprobada) → <b>realidad</b> (captura desembarcada). Piezas del curso: leer PDF y OCR (C2), system prompt (C3), ETL de 8 fuentes (C5), RAG y análisis con LLM (C8), tablero (C9). Demo: abrí la app de Streamlit 10 min antes. <b>No muestres en pantalla el grafo de empresas ni «entidades beneficiadas»</b>: nombra empresas reales. Pendiente honesto: validación contra un experto (gold set).</aside>
+  <aside class="nota"><h4>+0:11 · CFP Audit (4 min) · clic en el clip para agrandarlo</h4>El triángulo: <b>ciencia</b> (INIDEP, captura biológicamente aceptable) → <b>política</b> (CFP, cuota aprobada) → <b>realidad</b> (captura desembarcada). Piezas del curso: leer PDF y OCR (C2), system prompt (C3), ETL de 8 fuentes (C5), RAG y análisis con LLM (C8), tablero (C9). Demo: abrí la app de Streamlit 10 min antes. <b>No muestres en pantalla el grafo de empresas ni «entidades beneficiadas»</b>: nombra empresas reales. Pendiente honesto: validación contra un experto (gold set).</aside>
 </section>
 
 <!-- 8 · TRAWL DESIGN LAB -->
@@ -269,10 +271,10 @@ a{color:var(--boya)}
       </div>
       <p class="sub" style="margin-top:14px;font-size:20px">¿Le alcanza la potencia? ¿A qué velocidad conviene? ¿Qué tallas retiene el copo?</p>
     </div>
-    <div class="col" style="flex:1.15"><img class="shot" src="img/trawl_guiado.jpg" alt="Trawl Design Lab: diagnóstico guiado de una red"></div>
+    <div class="col" style="flex:1.2"><video class="shot clip" src="img/clip_trawl.mp4" poster="img/clip_trawl_poster.jpg" muted loop playsinline preload="auto" aria-label="Recorrido animado por Trawl Design Lab: diagnóstico guiado, catálogo FAO, diseño interactivo, 3D, selectividad, economía, taller y uso sin conexión"></video></div>
   </div>
   <div class="fuente">trawl-design-lab y Trawl_net_model_in_Advanced_Excel (README) · arielgiamportone.github.io/trawl-design-lab/app/</div>
-  <aside class="nota"><h4>+0:15 · Trawl Design Lab (3 min)</h4>Mensaje para la industria: <b>todas las empresas tienen una planilla crítica</b> que nadie se anima a tocar. Pasarla a software encontró 28 errores. Demo en vivo (responde bien): la app, modo guiado, cuatro pasos. Los costos que muestra son orientativos.</aside>
+  <aside class="nota"><h4>+0:15 · Trawl Design Lab (3 min) · clic en el clip para agrandarlo</h4>Mensaje para la industria: <b>todas las empresas tienen una planilla crítica</b> que nadie se anima a tocar. Pasarla a software encontró 28 errores. Demo en vivo (responde bien): la app, modo guiado, cuatro pasos. Los costos que muestra son orientativos.</aside>
 </section>
 
 <!-- 9 · TALLER: MÁS PIEZAS -->
@@ -723,6 +725,11 @@ function pintar(){
   if(badge){bd.style.display='block';bd.textContent=badge.c+' '+(badge.r<=0?'¡tiempo!':fmt(badge.r));bd.classList.toggle('fin',badge.r<=0);} else bd.style.display='none';
 }
 setInterval(pintar,250); pintar();
+/* Clips: suenan nunca, corren solo en la diapositiva activa */
+(function(){const _ir=ir;ir=function(n){_ir(n);document.querySelectorAll('video.clip').forEach(v=>{const on=v.closest('.slide').classList.contains('activa');if(on){try{v.currentTime=0;}catch(e){}v.play().catch(()=>{});}else v.pause();});};ir(i);})();
+/* Clic en un clip: lo agranda a toda la diapositiva (otro clic lo vuelve) */
+document.querySelectorAll('video.clip').forEach(v=>v.addEventListener('click',()=>v.classList.toggle('grande')));
+addEventListener('keydown',()=>document.querySelectorAll('video.clip.grande').forEach(v=>v.classList.remove('grande')));
 /* Sorteo (los nombres no salen del navegador) */
 (function(){
   const ta=document.getElementById('nombres'); if(!ta) return;
