@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fábrica de ideas · IA en tu eslabón — Clase 10</title>
+<style>
+  :root{
+    --azul:#0a7fb4; --azul-osc:#00527e; --azul-txt:#075d86; --tinta:#0e2a38;
+    --gris:#3f5a68; --linea:#d9e4e9; --fondo:#f4f8fa; --panel:#ffffff;
+    --verde:#1f9d6b; --rojo:#d9534f; --ambar:#e6a417; --naranja:#e8623a;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--fondo);color:var(--tinta);
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.5;padding:16px}
+  .wrap{max-width:1000px;margin:0 auto}
+  .eyebrow{font-size:12.5px;font-weight:800;color:var(--azul-txt);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+  h1{font-size:22px;line-height:1.2;margin:0 0 6px}
+  .lead{font-size:14.5px;color:var(--gris);margin:0 0 16px;max-width:75ch}
+  .panel{background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:16px;box-shadow:0 1px 2px rgba(14,42,56,.04);margin-bottom:16px}
+  .panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--azul-txt);margin:0 0 10px;font-weight:800}
+  .paso{display:flex;gap:10px;align-items:baseline;margin:4px 0 8px;font-size:14px;font-weight:700}
+  .paso .nro{flex:none;width:24px;height:24px;border-radius:50%;background:var(--tinta);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .chip{border:1px solid var(--linea);background:var(--fondo);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;cursor:pointer;color:var(--tinta);min-height:40px}
+  .chip small{font-weight:600;color:var(--gris);margin-left:4px}
+  .chip[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+  .chip[aria-pressed=true] small{color:#d6ecf6}
+  .acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .btn{border:0;border-radius:12px;padding:11px 18px;font-size:15px;font-weight:800;cursor:pointer;min-height:44px}
+  .btn.pri{background:var(--naranja);color:#fff}
+  .btn.sec{background:var(--tinta);color:#fff}
+  .btn.ter{background:var(--fondo);color:var(--tinta);border:1px solid var(--linea)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn:focus-visible,.chip:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+  .ficha{border-radius:16px;border:2px solid var(--tinta);overflow:hidden;background:#fff}
+  .ficha .cab{background:var(--tinta);color:#fff;padding:14px 16px}
+  .ficha .cab .tags{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#f0b441}
+  .ficha .cab input{width:100%;font:inherit;font-size:20px;font-weight:800;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.35);color:#fff;padding:4px 0}
+  .campos{padding:6px 16px 14px}
+  .campo{display:grid;grid-template-columns:140px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea)}
+  .campo:last-child{border-bottom:0}
+  .campo .et{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--azul-txt);padding-top:6px}
+  .campo .et span{display:block;font-size:11.5px;color:var(--gris);text-transform:none;letter-spacing:0;font-weight:600}
+  .campo textarea{width:100%;font:inherit;font-size:14.5px;border:1px solid var(--linea);border-radius:10px;padding:8px 10px;resize:vertical;min-height:44px;background:var(--fondo);color:var(--tinta)}
+  .iua{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .iua label{font-size:11.5px;font-weight:800;color:var(--gris);text-transform:uppercase}
+  .ojo{margin:0 16px 14px;background:#fff6e0;border:1px solid #f0d48a;border-radius:12px;padding:10px 12px;font-size:13.5px}
+  .ref{margin:0 16px 16px;background:#eaf4f9;border:1px solid #bcd9e8;border-radius:12px;padding:10px 12px;font-size:13.5px}
+  .ref a{color:var(--azul-osc);font-weight:700}
+  .vacia{padding:26px 16px;text-align:center;color:var(--gris);font-size:15px}
+  .copiado{font-size:13px;color:var(--verde);font-weight:700;align-self:center}
+  .cont{font-size:12.5px;color:var(--gris);margin-top:8px}
+  .reto{background:#0e2a38;color:#fff;border-radius:14px;padding:14px 16px}
+  .reto h2{color:#f0b441}
+  .reto p{margin:6px 0;font-size:14px}
+  .nota{font-size:12px;color:var(--gris);margin-top:8px}
+  @media (max-width:560px){
+    .campo{grid-template-columns:1fr;gap:4px}
+    .iua{grid-template-columns:1fr}
+    .chip{font-size:13.5px;padding:8px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Clase 10 · Cierre · Ideas para tu trabajo</p>
+  <h1>Fábrica de ideas: IA en tu eslabón</h1>
+  <p class="lead">Elegí dónde trabajás y qué parte del circuito del curso querés usar. La fábrica te propone una idea con su <b>pregunta, dato, técnica, indicador-umbral-acción</b> y un <b>primer paso de dos semanas</b>. Después, cambiala: la idea es tuya.</p>
+
+  <div class="panel">
+    <div class="paso"><span class="nro">1</span>¿En qué eslabón trabajás?</div>
+    <div class="chips" id="eslabones" role="group" aria-label="Eslabón"></div>
+    <div class="paso"><span class="nro">2</span>¿Qué parte del circuito querés usar?</div>
+    <div class="chips" id="tecnicas" role="group" aria-label="Técnica"></div>
+    <div class="acciones">
+      <button class="btn pri" id="bGirar" type="button">🎲 Proponeme una idea</button>
+      <button class="btn ter" id="bSorpresa" type="button">Sorprendeme (cualquier eslabón)</button>
+    </div>
+    <p class="cont" id="cont"></p>
+  </div>
+
+  <div class="panel" style="padding:0;border:0;background:transparent;box-shadow:none">
+    <div class="ficha" id="ficha">
+      <div class="vacia" id="vacia">Elegí un eslabón y una técnica (o tocá «Sorprendeme») para ver tu primera idea.</div>
+      <div id="contenido" hidden>
+        <div class="cab">
+          <div class="tags" id="tags"></div>
+          <label for="fTitulo" class="sr" style="position:absolute;left:-9999px">Título de la idea</label>
+          <input id="fTitulo" type="text">
+        </div>
+        <div class="campos">
+          <div class="campo"><div class="et">1 · Pregunta<span>¿qué decisión mejora?</span></div><textarea id="fPregunta" rows="2" aria-label="Pregunta"></textarea></div>
+          <div class="campo"><div class="et">2 · Dato<span>¿qué ya tengo?</span></div><textarea id="fDato" rows="2" aria-label="Dato"></textarea></div>
+          <div class="campo"><div class="et">3 · Técnica<span>¿qué hace la IA?</span></div><textarea id="fIA" rows="2" aria-label="Técnica"></textarea></div>
+          <div class="campo"><div class="et">4 · Acción<span>indicador, umbral y acción</span></div>
+            <div class="iua">
+              <div><label for="fInd">Indicador</label><textarea id="fInd" rows="3"></textarea></div>
+              <div><label for="fUm">Umbral</label><textarea id="fUm" rows="3"></textarea></div>
+              <div><label for="fAc">Acción</label><textarea id="fAc" rows="3"></textarea></div>
+            </div>
+          </div>
+          <div class="campo"><div class="et">5 · Quién<span>responde por la decisión</span></div><textarea id="fQuien" rows="1" aria-label="Quién responde"></textarea></div>
+          <div class="campo"><div class="et">Primer paso<span>en dos semanas</span></div><textarea id="fPaso" rows="2" aria-label="Primer paso"></textarea></div>
+        </div>
+        <div class="ojo" id="ojo"></div>
+        <div class="ref" id="ref"></div>
+      </div>
+    </div>
+    <div class="acciones" style="margin-top:12px">
+      <button class="btn sec" id="bCopiar" type="button" disabled>📋 Copiar mi ficha</button>
+      <button class="btn ter" id="bOtra" type="button" disabled>Otra del mismo tipo</button>
+      <span class="copiado" id="copiado" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="reto">
+    <h2 style="font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px">Reto de cierre</h2>
+    <p>Dejá tu ficha en el <b>chat de la clase</b> o en el <b>foro de la Clase 10</b>. Pasale las cinco preguntas de auditor: ¿qué pregunta responde?, ¿con qué dato?, ¿qué hace la IA?, ¿contra qué se compara?, ¿quién responde?</p>
+    <p>La mejor idea no es la más grande: es la que <b>se puede probar en dos semanas</b> con datos que ya tenés.</p>
+  </div>
+  <p class="nota">Las ideas son <b>ejemplos didácticos</b> para disparar la imaginación: no traen números ni son recomendaciones de compra. Los proyectos enlazados son reales y abiertos. Curso «IA Aplicada a la Producción Pesquera» · UTN FRCh · PesquerosEnIA.</p>
+</div>
+
+<script>
+const C='https://pesquerosenia.github.io/curso-ia-produccion-pesquera/';
+const GH='https://github.com/';
+const ESL=[
+  {id:'mar',n:'Mar y flota',e:'🚢'},{id:'muelle',n:'Muelle',e:'⚓'},{id:'planta',n:'Planta',e:'🏭'},
+  {id:'acui',n:'Acuicultura',e:'🐟'},{id:'mercado',n:'Comercialización',e:'📦'},{id:'gestion',n:'Gestión y ciencia',e:'🏛️'}
+];
+const TEC=[
+  {id:'leer',n:'Leer documentos',c:'C2·C3'},{id:'capturar',n:'Capturar datos',c:'C4'},{id:'ordenar',n:'Ordenar (ETL)',c:'C5'},
+  {id:'predecir',n:'Predecir',c:'C6'},{id:'ver',n:'Ver (cámaras)',c:'C7'},{id:'actuar',n:'Actuar (agentes)',c:'C8'},{id:'mirar',n:'Mirar (tablero o chat)',c:'C9'}
+];
+// [eslabón, técnica, título, pregunta, dato, IA, indicador, umbral, acción, quién, primer paso, riesgo, [ref, url]]
+const IDEAS=[
+ ['mar','leer','Bitácora sin tipeo','¿Qué se pescó, dónde y en qué lance, sin cargarlo a mano al volver?','Fotos del parte de pesca o de la bitácora de cada lance.','Un modelo que lee la foto y completa la tabla; la persona revisa lo dudoso.','Partes cargados el mismo día de la descarga.','Menos de 9 de cada 10.','El jefe de flota revisa los pendientes antes de cerrar la marea.','Jefe de flota.','Juntar 20 fotos de partes y probar con un asistente qué campos lee bien y cuáles no.','Un 0 leído como 8 es una tonelada: los números se controlan contra la balanza.',['Transcriptor de placas (foto → tabla con OCR + LLM)',GH+'arielgiamportone/transcriptor-placas-asistido']],
+ ['mar','capturar','La flota en el mapa','¿Dónde y cuántas horas pesca cada barco de la flota propia?','Posiciones AIS públicas de Global Fishing Watch.','Descarga automática por API y estimación de horas de pesca por zona.','Horas de pesca por zona y por semana.','Un barco sin señal más de 6 horas.','Llamar al barco y registrar el motivo.','Jefe de flota.','Pedir el token gratuito de la API y bajar un mes de un barco propio.','El AIS se apaga por muchas razones: un hueco no prueba nada por sí solo.',['Clientes oficiales de la API de Global Fishing Watch',GH+'GlobalFishingWatch/gfw-api-python-client']],
+ ['mar','ordenar','Un solo nombre por especie','¿Por qué el mismo lance aparece con tres nombres de especie distintos?','Partes de varias mareas escritos por distintos oficiales.','Un agente de datos propone el mapeo a un catálogo común; una persona lo aprueba.','Registros sin código de especie válido.','Más del 2 %.','Revisar el catálogo y agregar sinónimos.','Responsable de datos de la flota.','Listar todos los nombres de especie usados en un año y contarlos.','Si el mapeo lo aprueba la IA sola, los errores se vuelven invisibles.',['MarArg: catálogo común de especies, puertos y flotas',GH+'arielgiamportone/MarArg_Navigating_Data_public']],
+ ['mar','predecir','La velocidad que conviene','¿A qué velocidad navegar para gastar menos gasoil por tonelada?','Consumo de combustible por velocidad del propio barco y precio del gasoil.','Un modelo de consumo según velocidad, comparado con la velocidad de siempre.','Litros por tonelada desembarcada.','Más de 10 % sobre la mejor marea del año.','El capitán prueba la velocidad sugerida en el tránsito.','Capitán.','Anotar velocidad y consumo en tres tránsitos.','La seguridad y el estado del mar mandan sobre el ahorro.',['Simulador de velocidad óptima (Clase 8)',C+'interactivos/c8_velocidad_optima.html']],
+ ['mar','ver','Descarte a la vista','¿Cuánto se descarta en cada lance y de qué tallas?','Video de una cámara sobre la cubierta o la cinta de a bordo.','Detección y conteo de peces en video, revisado por muestreo.','Proporción de lances con descarte alto.','Tres lances seguidos sobre lo habitual.','Revisar el arte o cambiar de zona.','Capitán y jefe de flota.','Grabar dos lances y anotar a mano lo que se ve, para tener con qué comparar.','La privacidad de la tripulación se acuerda antes de instalar la cámara.',['VIAME (NOAA y Kitware): anotar video y contar peces',GH+'VIAME/VIAME']],
+ ['mar','actuar','Cierre de marea en borrador','¿Se puede tener el informe de marea listo cuando el barco toca puerto?','Partes, consumo, captura y novedades de mantenimiento.','Un agente junta todo y arma el informe y la lista de reparaciones, solo como borrador.','Horas entre la llegada y el informe cerrado.','Más de 24 horas.','El jefe de flota revisa y firma el borrador.','Jefe de flota.','Escribir el informe ideal a mano una vez: esa es la plantilla del agente.','El agente no envía nada: solo prepara. Lo que no se puede deshacer, lo firma una persona.',['Clase 8: agentes en una planta simulada',C+'clase_08_optimizacion_agentes/slides/presentacion_clase08.html']],
+ ['mar','mirar','«¿Cómo viene el mar mañana?»','¿Puedo preguntar en castellano por oleaje, viento y temperatura en mi zona?','Pronósticos y boyas oceánicas públicas.','Un asistente conectado por MCP a servidores de datos del océano.','Consultas respondidas con su fuente y su hora.','Una respuesta sin fuente o vieja.','No usarla para decidir la salida.','Capitán.','Probar un servidor MCP oceánico con tres preguntas reales.','El pronóstico oficial manda; el asistente ayuda a leerlo.',['OceanMCP: servidores MCP de datos oceánicos',GH+'oceanmodeling/ocean-mcp']],
+
+ ['muelle','leer','Remitos que se cargan solos','¿Se puede pasar cada remito o certificado de descarga a una tabla sin tipear?','Remitos y certificados en PDF o foto.','Extracción de texto y tablas con plantillas y OCR.','Remitos procesados por día.','Uno con campos vacíos.','Revisión manual de ese remito.','Administración del muelle.','Elegir los 3 formatos de remito más comunes y probar la extracción.','Controlar totales: la suma de los remitos tiene que dar lo pesado.',['Extractor de facturas PDF a Excel',GH+'arielgiamportone/Invoice_extractor']],
+ ['muelle','capturar','Declarado contra pesado','¿Cuánto difiere lo que declara el barco de lo que pesa la balanza?','Declaración del barco y ticket de balanza por descarga.','Cruce automático y tasa de diferencia por barco.','Diferencia por descarga, en porcentaje.','Un umbral que deje 2 alarmas por semana o menos.','Revisar la descarga con el barco.','Encargado del muelle.','Probar el umbral en el simulador con los datos de la planta del curso.','Ordenar por tasa, no por cantidad: si no, acusás al que más descarga.',['Simulador «¿Tablero o ruido?» (Clase 9)',C+'interactivos/c9_tablero_ruido.html']],
+ ['muelle','ordenar','El lote tiene un solo número','¿Puedo seguir un cajón desde el barco hasta la cámara?','Partes del barco, tickets de balanza y planillas de ingreso a planta.','Unir las tres fuentes con un código de lote común.','Lotes sin origen identificado.','Alguno.','Frenar el lote hasta completar el origen.','Calidad.','Proponer el formato del código de lote y probarlo una semana.','Si cada sistema inventa su código, el hilo se corta.',['Clase 9: el hilo del lote, del mar al plato',C+'clase_09_visualizacion_dashboards/slides/presentacion_clase09_damian.html']],
+ ['muelle','predecir','¿Cuánto entra el viernes?','¿Cuánta materia prima va a entrar la semana que viene, por especie?','Desembarques históricos del puerto y de la flota propia.','Pronóstico semanal comparado con «la misma semana del año pasado».','Error del pronóstico contra lo que entró.','Si no le gana al año pasado, no se usa.','Planificar turnos, frío y transporte con el pronóstico.','Jefe de producción.','Bajar la serie del puerto desde MarArg y mirar su estacionalidad.','Un pronóstico sin error a la vista es una opinión.',['MarArg: pronóstico por puerto y especie',GH+'arielgiamportone/MarArg_Navigating_Data_public']],
+ ['muelle','ver','La foto del desembarque','¿Qué especies y tallas trae cada descarga, antes de pesar?','Fotos de cajones en el muelle.','Reconocimiento de especie en la foto, reentrenado con especies argentinas.','Cajones con especie distinta a la declarada.','Más de 1 de cada 20.','Muestreo manual de esa descarga.','Calidad o inspección.','Sacar 100 fotos etiquetadas a mano de las 5 especies más comunes.','Los modelos abiertos no conocen bien nuestras especies: sin reentrenar, fallan.',['Fishial: identificación de especies en fotos',GH+'Wye-Foundation/Fishial-Fish-Identification']],
+ ['muelle','actuar','Turnos de descarga','¿En qué orden conviene descargar los barcos que llegan juntos?','Hora estimada de llegada, carga declarada y grúas libres.','Un agente propone el orden y avisa a planta; el encargado confirma.','Horas de espera en el muelle.','Un barco esperando más de 4 horas.','Reordenar y avisar al barco.','Encargado del muelle.','Medir una semana de esperas actuales: esa es la línea de base.','Primero encontrá el cuello de botella; si no, el agente optimiza lo que no importa.',['Proyecto del Golfo «El cuello de botella»',C+'interactivos/proyecto_01_cuello.html']],
+ ['muelle','mirar','Las alarmas que importan','¿Qué tiene que mirar hoy el encargado, y qué puede esperar?','Descargas, diferencias y esperas del día.','Un tablero con pocas alarmas bien elegidas y un chat para preguntar.','Alarmas por semana.','Más de 2: es ruido.','Subir el umbral o cambiar el indicador.','Encargado del muelle.','Elegir un solo indicador con su umbral y su acción.','Si nadie hace nada distinto después de mirarlo, es decoración.',['Simulador «¿Tablero o ruido?» (Clase 9)',C+'interactivos/c9_tablero_ruido.html']],
+
+ ['planta','leer','El inventario desde las placas','¿Qué motores, compresores y equipos de frío tenemos y con qué datos?','Fotos de las placas de identificación de cada equipo.','OCR más un modelo de lenguaje que ordena marca, modelo, potencia y serie.','Equipos con ficha completa.','Menos del 100 % de los críticos.','Completar la ficha antes de la próxima parada.','Mantenimiento.','Fotografiar las placas de los 10 equipos más críticos.','Las placas viejas se leen mal: revisar a mano lo que la IA marca como dudoso.',['Transcriptor de placas asistido',GH+'arielgiamportone/transcriptor-placas-asistido']],
+ ['planta','capturar','El frío avisa antes','¿Cuándo una cámara está por salir de rango?','Sensores de temperatura de cámaras y túneles.','Lectura continua y aviso por tendencia, no solo por umbral fijo.','Minutos fuera de rango por cámara.','30 minutos seguidos por encima del límite.','Mantenimiento revisa el equipo y calidad evalúa el producto.','Jefe de mantenimiento.','Bajar un mes de registros de un datalogger y graficarlo.','Un sensor mal ubicado mide la puerta, no el producto.',['Simulador de datos operativos (Clase 4)',C+'interactivos/c4_datos_operativos.html']],
+ ['planta','ordenar','Rendimiento por lote','¿Cuántos kilos de producto salen por kilo de materia prima, lote por lote?','Ingreso de materia prima, producción y merma por turno.','Unir las planillas por código de lote y calcular el rendimiento.','Rendimiento por lote y por especie.','Un lote 5 puntos por debajo de su promedio.','Revisar ese lote: talla, barco, turno.','Jefe de producción.','Juntar las planillas de un mes en una sola tabla.','Si el lote no tiene código único, no hay rendimiento por lote.',['Clase 9: el hilo del lote',C+'clase_09_visualizacion_dashboards/slides/presentacion_clase09_damian.html']],
+ ['planta','predecir','¿Qué lote va a rendir menos?','¿Se puede anticipar el rendimiento según especie, talla, barco y días de bodega?','Historial de rendimiento por lote con sus características.','Un modelo de regresión validado contra el promedio simple.','Error del modelo contra el rendimiento real.','Si no le gana al promedio, no se usa.','Asignar los lotes de peor pronóstico a la línea adecuada.','Jefe de producción.','Armar la tabla de lotes con 5 columnas y probar el notebook de la clase 6.','Correlación no es causa: que un barco rinda menos no dice por qué.',['Simulador «Entrenar un modelo» (Clase 6)',C+'interactivos/c6_entrenar_modelo.html']],
+ ['planta','ver','Cámara en la línea','¿Qué piezas tienen defectos antes de empacar?','Imágenes de la cinta con piezas buenas y con defectos.','Clasificación por visión, con una persona que revisa las dudosas.','Piezas rechazadas por turno.','Más que el doble del promedio.','Parar y revisar el corte o el proveedor.','Supervisor de línea.','Fotografiar 200 piezas buenas y 200 con defectos, con buena luz.','La luz y el ángulo cambian todo: el modelo aprende la planta donde se entrenó.',['Simulador «Cámara en la línea» (Clase 7)',C+'interactivos/c7_camara_linea.html']],
+ ['planta','actuar','Lote en espera','¿Quién frena un lote sospechoso a tiempo?','Temperaturas, análisis de laboratorio y reclamos.','Un agente de calidad marca el lote «en espera» y avisa; la liberación la firma una persona.','Lotes liberados sin todos los controles.','Ninguno.','Bloquear despacho hasta completar.','Responsable de calidad.','Escribir las 3 reglas que hoy frenan un lote: son las reglas del agente.','Frenar se puede deshacer; liberar, no: por eso libera una persona.',['Clase 8: agentes de calidad y planta',C+'clase_08_optimizacion_agentes/slides/presentacion_clase08.html']],
+ ['planta','mirar','La merma, turno por turno','¿En qué turno y en qué paso se pierde más producto?','Pesos de entrada y salida por etapa y por turno.','Un tablero con merma por etapa y un chat que responde «¿por qué subió ayer?».','Merma por etapa y por turno.','2 puntos sobre el promedio del mes.','El supervisor revisa el paso con más merma.','Jefe de planta.','Medir entrada y salida en una sola etapa durante una semana.','El chat responde con datos de la tabla: si la tabla está mal, responde mal con seguridad.',['Clase 9: del tablero a la conversación',C+'clase_09_visualizacion_dashboards/slides/presentacion_clase09_damian.html']],
+
+ ['acui','leer','Informes de laboratorio a tabla','¿Qué dicen todos los análisis sanitarios del año, juntos?','Informes de laboratorio en PDF.','Extracción de resultados con un modelo de lenguaje, revisada.','Análisis cargados en la tabla.','Uno sin cargar después de una semana.','Cargarlo y revisar si hubo alerta.','Veterinario o responsable sanitario.','Pasar a tabla los informes de un trimestre.','Los valores críticos se verifican contra el PDF original.',['Extractor de documentos PDF',GH+'arielgiamportone/Invoice_extractor']],
+ ['acui','capturar','Oxígeno y temperatura en la jaula','¿Cómo está el agua de cada jaula, ahora?','Sensores de oxígeno disuelto y temperatura.','Registro continuo y detección de caídas.','Oxígeno disuelto mínimo diario.','Por debajo del límite de la especie.','Reducir alimentación o airear.','Jefe de centro.','Bajar los registros de un mes y marcar los días con caídas.','Un sensor sucio miente: calibración y limpieza son parte del sistema.',['Simulador de calidad de agua',C+'interactivos/acuicultura_agua.html']],
+ ['acui','ordenar','La historia de cada jaula','¿Qué pasó en cada jaula: alimento, mortalidad, clima, tratamientos?','Planillas de alimentación, mortalidad y sensores.','Unir todo por jaula y por día en una sola tabla.','Días con datos completos por jaula.','Menos del 90 %.','Revisar qué planilla falta.','Jefe de centro.','Definir el código de cada jaula y usarlo en todas las planillas.','Sin una tabla común, ningún modelo de después funciona.',['Clase 5: arquitectura y ETL (aula del curso)',C]],
+ ['acui','predecir','Alimentar lo justo','¿Cuánto alimento dar hoy para crecer sin desperdiciar?','Alimento entregado, biomasa estimada, temperatura y crecimiento.','Un modelo de conversión de alimento según condiciones.','Conversión de alimento por jaula.','Peor que el promedio del centro.','Ajustar la ración y revisar el apetito.','Jefe de centro.','Calcular la conversión mensual de cada jaula del último año.','La mejor conversión puede deberse al manejo y no al modelo: compará antes y después.',['Simulador de jaula acuícola',C+'interactivos/acuicultura_jaula.html']],
+ ['acui','ver','Contar y medir sin sacar el pez','¿Cuántos peces hay y de qué talla, sin manipularlos?','Video submarino de la jaula.','Detección y medición en video con herramientas abiertas.','Diferencia entre conteo por video y conteo manual.','Más del 10 %.','Recalibrar antes de usarlo para decidir.','Jefe de centro.','Grabar 10 minutos y contar a mano una muestra para comparar.','No hay proyectos abiertos maduros para piojo de salmón: esto es un piloto.',['VIAME: anotar y contar peces en video',GH+'VIAME/VIAME']],
+ ['acui','actuar','Alarma de oxígeno con acción','¿Qué hacer cuando el oxígeno cae de noche?','Sensores de oxígeno y pronóstico de temperatura.','Un agente avisa, sugiere la acción y registra quién la tomó.','Minutos entre la alarma y la acción.','Más de 15.','Activar aireación y suspender alimentación.','Guardia del centro.','Escribir el protocolo actual: el agente lo sigue, no lo inventa.','El agente sugiere; la guardia actúa. Probar las alarmas antes de confiar en ellas.',['Clase 8: cuánta autonomía darle',C+'clase_08_optimizacion_agentes/slides/presentacion_clase08.html']],
+ ['acui','mirar','La sala de operaciones','¿Se pueden ver todos los centros en una sola pantalla?','Alimentación, sensores y mortalidad de cada centro.','Un tablero por centro con pocos indicadores y alertas.','Centros en rojo por día.','Más de uno: priorizar.','La sala llama al centro y registra la acción.','Responsable de operaciones.','Elegir los 3 indicadores que hoy se piden por teléfono.','El tablero no reemplaza al buzo ni al biólogo: les ordena el día.',['Clase 9: el caso de la sala remota de Mowi',C+'clase_09_visualizacion_dashboards/slides/presentacion_clase09.html']],
+
+ ['mercado','leer','Requisitos de cada mercado','¿Qué pide cada país de destino para este producto?','Normativa y requisitos sanitarios publicados.','Un asistente que resume y cita el artículo exacto.','Requisitos con fuente citada.','Uno sin fuente.','No usarlo hasta verificar.','Comercio exterior.','Armar un documento con los requisitos de 2 destinos y hacerle 5 preguntas.','Si no cita la norma, no vale: las normas cambian.',['Clase 3: asistentes con reglas',C]],
+ ['mercado','capturar','Precios a la vista','¿Cómo se mueven los precios de exportación de mis productos?','Estadísticas públicas de exportación y precios de referencia.','Descarga periódica y limpieza automática.','Precio promedio por producto y destino.','Caída de más del 10 % en un mes.','Revisar cotizaciones abiertas.','Gerencia comercial.','Identificar la fuente pública de precios de 2 productos y bajarla.','Promedios de exportación esconden calidades y tallas distintas.',['Datos abiertos: datos.gob.ar','https://datos.gob.ar/']],
+ ['mercado','ordenar','Lo vendido contra lo que hay','¿Cuánto de lo que está en cámara ya está comprometido?','Pedidos de clientes y stock de cámara por producto y talla.','Unir pedidos y stock con el mismo código de producto.','Producto comprometido sin stock.','Alguno.','Avisar a planta y a comercial.','Comercial y logística.','Unificar el código de producto entre ventas y cámara.','Dos sistemas con códigos distintos es el error más caro y más común.',['MarArg: catálogo común (la misma idea)',GH+'arielgiamportone/MarArg_Navigating_Data_public']],
+ ['mercado','predecir','Demanda por producto','¿Cuánto van a pedir los clientes el próximo trimestre?','Historial de pedidos por cliente y producto.','Pronóstico comparado con «el mismo trimestre del año pasado».','Error del pronóstico.','Si no le gana a lo simple, no se usa.','Planificar producción y frío con el pronóstico.','Gerencia comercial.','Juntar 3 años de pedidos y graficarlos por mes.','Un modelo con R² negativo es peor que no tener modelo: medilo siempre.',['MarArg: cómo comparar contra el ingenuo',GH+'arielgiamportone/MarArg_Navigating_Data_public']],
+ ['mercado','ver','Rótulo correcto','¿Cada caja sale con la etiqueta que corresponde?','Fotos de cajas en el final de la línea.','Lectura del rótulo y comparación con la orden.','Cajas con rótulo que no coincide.','Ninguna.','Separar y reetiquetar.','Calidad.','Fotografiar 50 cajas y probar qué tan bien se lee el rótulo.','Un error de rótulo puede rechazar un contenedor entero.',['Simulador «Cámara en la línea» (Clase 7)',C+'interactivos/c7_camara_linea.html']],
+ ['mercado','actuar','Cotización en borrador','¿Se puede responder una consulta de cliente en minutos con stock real?','Stock, precios de lista y condiciones.','Un agente arma la cotización en borrador; la envía una persona.','Horas hasta responder al cliente.','Más de 24.','Revisar y enviar.','Comercial.','Escribir 3 cotizaciones modelo: son la base del agente.','El agente nunca promete plazos ni precios por su cuenta.',['Clase 8: el agente de ventas',C+'clase_08_optimizacion_agentes/slides/presentacion_clase08.html']],
+ ['mercado','mirar','«¿Cuánto tengo comprometido?»','¿Puedo preguntar en castellano por ventas, stock y márgenes?','Ventas, stock y costos en una tabla bien definida.','BI conversacional sobre una capa semántica.','Respuestas que coinciden con el reporte oficial.','Una que no coincide.','Revisar la definición de la métrica.','Gerencia.','Escribir la definición de 5 métricas: ese es el diccionario de la empresa.','Sin definiciones únicas, cada pregunta tiene dos respuestas.',['Clase 9: del tablero a la conversación',C+'clase_09_visualizacion_dashboards/slides/presentacion_clase09_damian.html']],
+
+ ['gestion','leer','Actas resumidas y verificables','¿Qué se decidió y qué cambió en cada reunión del organismo?','Actas y resoluciones públicas en PDF.','Extracción, búsqueda semántica (RAG) y resumen con cita; marca lo de baja evidencia.','Resúmenes con cita a la página.','Uno sin cita.','Revisión de un técnico.','Técnico del organismo.','Bajar las actas de un año y hacerle 5 preguntas a un asistente con citas.','La IA describe, no acusa. Lo que tiene poca evidencia se marca como tal.',['CFP Audit Intelligence',GH+'arielgiamportone/cfp-audit-intelligence']],
+ ['gestion','capturar','Esfuerzo en áreas de veda','¿Hay actividad de pesca en zonas o épocas cerradas?','AIS de Global Fishing Watch y polígonos de veda.','Cruce de posiciones con áreas y fechas.','Horas de pesca aparente dentro de veda.','Mayor a cero.','Revisar con VMS y datos oficiales antes de actuar.','Autoridad de control.','Cruzar un mes de AIS con un área de veda conocida.','El AIS es indicio, no prueba: hace falta el dato oficial.',['Simulador AIS y esfuerzo (DT-11)',C+'interactivos/dt11_ais_esfuerzo.html']],
+ ['gestion','ordenar','Un idioma común entre organismos','¿Por qué dos organismos dan números distintos del mismo desembarque?','Tablas de desembarque de distintas fuentes.','Catálogo común y validación contra los totales.','Diferencias entre fuentes por año.','Más del 1 % sin explicación.','Documentar la diferencia y su causa.','Área de estadística.','Comparar el total de un año entre dos fuentes.','Una tabla oficial puede venir cruzada: validá contra los totales.',['MarArg: el caso de la tabla cruzada',GH+'arielgiamportone/MarArg_Navigating_Data_public']],
+ ['gestion','predecir','Escenarios de manejo','¿Qué pasa con el stock si baja el esfuerzo un 20 %?','Series de captura, esfuerzo y campañas de investigación.','Modelos de evaluación de stocks y escenarios con su incertidumbre.','Probabilidad de quedar bajo el punto de referencia.','Mayor al nivel de riesgo acordado.','Ajustar la recomendación.','Equipo de evaluación.','Reproducir una evaluación publicada con un motor abierto.','Un escenario sin incertidumbre es una promesa.',['Stock Synthesis (NOAA)',GH+'nmfs-ost/ss3-source-code']],
+ ['gestion','ver','Barcos oscuros','¿Hay buques en el borde de la zona que no transmiten AIS?','Imágenes satelitales públicas y AIS.','Detección de buques en imágenes y cruce con las señales AIS.','Detecciones sin AIS por semana.','Un aumento sostenido.','Priorizar patrullaje o consulta.','Autoridad de control.','Mirar detecciones públicas de una zona conocida.','Nubes, olas y plataformas generan falsos positivos: siempre revisión humana.',['Skylight (Ai2): modelos de detección de buques',GH+'allenai/rslearn_projects']],
+ ['gestion','actuar','Borrador de informe técnico','¿Se puede tener el primer borrador del informe técnico en horas?','Datos de campañas, desembarques y normativa.','Un agente arma el borrador con tablas y citas; el técnico lo corrige y firma.','Días hasta el borrador.','Más de 5.','Priorizar ese informe.','Técnico responsable.','Elegir un informe que se repite cada año y listar sus secciones.','La firma es del técnico: el agente nunca publica.',['CFP Audit Intelligence: informe ejecutivo',GH+'arielgiamportone/cfp-audit-intelligence']],
+ ['gestion','mirar','Semáforo cuota contra ciencia','¿La cuota aprobada respeta la recomendación científica?','Recomendaciones, cuotas y capturas públicas.','Tablero con semáforo y fuente de cada número.','Cuota aprobada sobre la recomendada.','Más de 100 %: amarillo; más de 115 %: rojo.','Pedir el fundamento de la diferencia.','Organismo de gestión.','Armar la tabla de 3 especies para los últimos 5 años.','Descriptivo, no acusatorio: cada número con su fuente.',['CFP Audit Intelligence',GH+'arielgiamportone/cfp-audit-intelligence']]
+];
+const $=id=>document.getElementById(id);
+let selE=null, selT=null, actual=null, ultimos=[];
+function chips(cont,lista,fn,lbl){
+  lista.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');
+    b.innerHTML=lbl(x);b.onclick=()=>fn(x.id,b);cont.appendChild(b);});
+}
+chips($('eslabones'),ESL,(id,b)=>{selE=selE===id?null:id;marcar('eslabones',selE,ESL);contar();},x=>`${x.e} ${x.n}`);
+chips($('tecnicas'),TEC,(id,b)=>{selT=selT===id?null:id;marcar('tecnicas',selT,TEC);contar();},x=>`${x.n}<small>${x.c}</small>`);
+function marcar(cont,sel,lista){[...$(cont).children].forEach((b,k)=>b.setAttribute('aria-pressed',String(lista[k].id===sel)));}
+function candidatos(){return IDEAS.filter(i=>(!selE||i[0]===selE)&&(!selT||i[1]===selT));}
+function contar(){const n=candidatos().length;$('cont').textContent=(selE||selT)?`${n} idea${n===1?'':'s'} con esa combinación. Tocá «Proponeme una idea».`:'Sin filtros: la fábrica elige entre las 42 ideas.';}
+function elegir(lista){
+  let pool=lista.filter(i=>!ultimos.includes(i));if(!pool.length){pool=lista;ultimos=[];}
+  const i=pool[Math.floor(Math.random()*pool.length)];ultimos.push(i);if(ultimos.length>6)ultimos.shift();return i;
+}
+function mostrar(i){
+  actual=i;const e=ESL.find(x=>x.id===i[0]),t=TEC.find(x=>x.id===i[1]);
+  $('vacia').hidden=true;$('contenido').hidden=false;
+  $('tags').textContent=`${e.e} ${e.n} · ${t.n} (${t.c})`;
+  $('fTitulo').value=i[2];$('fPregunta').value=i[3];$('fDato').value=i[4];$('fIA').value=i[5];
+  $('fInd').value=i[6];$('fUm').value=i[7];$('fAc').value=i[8];$('fQuien').value=i[9];$('fPaso').value=i[10];
+  $('ojo').innerHTML='<b>⚠️ Ojo:</b> '+esc(i[11]);
+  $('ref').innerHTML='<b>Para mirar:</b> <a href="'+i[12][1]+'" target="_blank" rel="noopener">'+esc(i[12][0])+' ↗</a>';
+  $('bCopiar').disabled=false;$('bOtra').disabled=false;$('copiado').textContent='';
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+$('bGirar').onclick=()=>{const l=candidatos();mostrar(elegir(l.length?l:IDEAS));};
+$('bSorpresa').onclick=()=>{selE=null;selT=null;marcar('eslabones',null,ESL);marcar('tecnicas',null,TEC);contar();mostrar(elegir(IDEAS));};
+$('bOtra').onclick=()=>{if(!actual)return;const l=IDEAS.filter(i=>i[1]===actual[1]&&i!==actual);mostrar(elegir(l.length?l:IDEAS));};
+$('bCopiar').onclick=async()=>{
+  const v=id=>$(id).value.trim();
+  const txt=`💡 ${v('fTitulo')}\n1. Pregunta: ${v('fPregunta')}\n2. Dato: ${v('fDato')}\n3. Técnica: ${v('fIA')}\n4. Indicador: ${v('fInd')} · Umbral: ${v('fUm')} · Acción: ${v('fAc')}\n5. Quién responde: ${v('fQuien')}\nPrimer paso (2 semanas): ${v('fPaso')}`;
+  try{await navigator.clipboard.writeText(txt);$('copiado').textContent='✔ Copiada: pegala en el chat o en el foro.';}
+  catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');$('copiado').textContent='✔ Copiada: pegala en el chat o en el foro.';}catch(_){$('copiado').textContent='No se pudo copiar: seleccioná el texto a mano.';}ta.remove();}
+};
+contar();
+</script>
+</body>
+</html>

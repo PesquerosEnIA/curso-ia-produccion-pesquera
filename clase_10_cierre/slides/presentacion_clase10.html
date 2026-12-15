@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 10 · Del aula al muelle</title>
+<meta name="description" content="Clase 10 (cierre) del curso IA Aplicada a la Producción Pesquera (UTN FRCh · PesquerosEnIA): proyectos reales construidos con lo visto en el curso, herramientas abiertas, fábrica de ideas y hoja de ruta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abismo:#07161F; --sonda:#0E2C3D; --plataforma:#164055; --carta:#EFE6D2; --tenue:#B9AE96;
+  --langostino:#E8623A; --marea:#48B39C; --boya:#F0B441; --transito:#6FA8DC; --frio:#2b5fa8;
+  --linea:rgba(239,230,210,.14); --linea2:rgba(239,230,210,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#03090d;overflow:hidden}
+body{font-family:'Archivo',system-ui,sans-serif;color:var(--carta)}
+.escenario{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+.lienzo{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--abismo);padding:70px 90px 80px;display:none;overflow:hidden}
+.slide.activa{display:block;animation:entra .35s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.activa{animation:none}}
+.slide::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 110% -10%,rgba(72,179,156,.10),transparent 60%),
+  radial-gradient(700px 500px at -10% 120%,rgba(232,98,58,.08),transparent 60%);pointer-events:none}
+.slide>*{position:relative}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:var(--tenue);margin-bottom:14px}
+.eyebrow b{color:var(--boya);font-weight:600}
+h1{font-family:'Archivo Black',sans-serif;font-size:92px;line-height:.98;letter-spacing:-.02em;text-transform:uppercase}
+h2{font-family:'Archivo Black',sans-serif;font-size:56px;line-height:1.02;letter-spacing:-.015em;margin-bottom:22px}
+h1 em,h2 em{font-style:normal;color:var(--langostino)}
+h2 .v{color:var(--marea)} h2 .a{color:var(--boya)}
+p.lead{font-size:30px;line-height:1.35;color:var(--carta);max-width:1250px}
+p.lead b{color:var(--boya)}
+.sub{font-size:24px;color:var(--tenue);line-height:1.4}
+.mono{font-family:'IBM Plex Mono',monospace}
+.cols{display:flex;gap:34px}
+.col{flex:1;min-width:0}
+.card{background:var(--sonda);border:1px solid var(--linea);border-radius:18px;padding:24px 26px}
+.card h3{font-size:28px;margin-bottom:8px}
+.card p,.card li{font-size:22px;line-height:1.4;color:var(--carta)}
+.card .k{font-family:'IBM Plex Mono',monospace;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue);margin-bottom:6px}
+ul.lista{list-style:none}
+ul.lista li{padding-left:30px;position:relative;margin:10px 0;font-size:25px;line-height:1.35}
+ul.lista li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:12px;border-radius:3px;background:var(--marea)}
+.frase{font-family:'Archivo Black',sans-serif;font-size:44px;line-height:1.12}
+.cita{border-left:6px solid var(--boya);padding:10px 0 10px 26px;font-size:30px;line-height:1.35;font-style:italic}
+.cita span{display:block;font-style:normal;font-size:20px;color:var(--tenue);margin-top:8px;font-family:'IBM Plex Mono',monospace}
+.tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:17px;padding:5px 12px;border-radius:99px;border:1px solid var(--linea2);color:var(--carta);margin:0 8px 8px 0}
+.tag.v{border-color:var(--marea);color:var(--marea)} .tag.a{border-color:var(--boya);color:var(--boya)} .tag.r{border-color:var(--langostino);color:var(--langostino)}
+.pie{position:absolute;left:90px;right:90px;bottom:26px;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:15px;color:#6b7c84;letter-spacing:.08em}
+svg text{font-family:'IBM Plex Mono',monospace}
+svg .arch text,svg text.arch{font-family:'Archivo',sans-serif}
+.fuente{position:absolute;right:90px;bottom:52px;font-family:'IBM Plex Mono',monospace;font-size:15px;color:#6b7c84;text-align:right;max-width:900px}
+.seccion{background:linear-gradient(135deg,#0E2C3D,#07161F 60%)}
+.seccion .num{font-family:'Archivo Black',sans-serif;font-size:260px;line-height:.8;color:rgba(240,180,65,.14);position:absolute;right:80px;bottom:40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.regla{background:var(--sonda);border:1px solid var(--linea);border-top:6px solid var(--boya);border-radius:14px;padding:20px 20px}
+.regla .n{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--tenue);letter-spacing:.12em}
+.regla .t{font-family:'Archivo Black',sans-serif;font-size:30px;line-height:1.1;margin:10px 0 14px}
+.regla .e{font-size:21px;line-height:1.4;color:var(--tenue)}
+.regla{min-height:380px}
+.regla .e b{color:var(--carta)}
+
+/* barra, notas, ayuda */
+.hud{position:fixed;left:0;right:0;bottom:0;height:5px;background:rgba(239,230,210,.08);z-index:5}
+.hud i{display:block;height:100%;background:var(--boya);width:0;transition:width .3s}
+.contador{position:fixed;right:14px;bottom:12px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6b7c84;z-index:5}
+.nav{position:fixed;left:14px;bottom:10px;display:flex;gap:6px;z-index:5;opacity:.25;transition:opacity .2s}
+.nav:hover{opacity:1}
+.nav button{font-family:'IBM Plex Mono',monospace;background:#0E2C3D;color:#EFE6D2;border:1px solid rgba(239,230,210,.25);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:13px}
+.notas{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(3,9,13,.96);border-top:2px solid var(--boya);padding:16px 22px 34px;z-index:6;display:none;font-size:16px;line-height:1.5}
+.notas.show{display:block}
+.notas h4{font-family:'IBM Plex Mono',monospace;color:var(--boya);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.notas b{color:var(--boya)}
+.notas ul{margin:6px 0 0 18px}
+aside.nota{display:none}
+.marca{position:absolute;top:16px;right:22px;display:flex;gap:8px;z-index:3}
+.marca span{background:#fff;border-radius:8px;height:40px;padding:4px 8px;display:flex;align-items:center}
+.marca img{height:30px;display:block}
+.logos{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.logo{background:#fff;border-radius:14px;height:96px;padding:12px 20px;display:flex;align-items:center;justify-content:center}
+.logo img{display:block;max-width:230px}
+.foto{padding:0}
+.foto figure{position:absolute;inset:0;margin:0;background:#0E2C3D}
+.foto figure img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .falta-box{display:none}
+.foto figure.falta img{display:none}
+.foto figure.falta .falta-box{display:flex;flex-direction:column;justify-content:center;align-items:center;position:absolute;top:60px;bottom:60px;right:60px;left:52%;border:3px dashed rgba(239,230,210,.3);border-radius:24px;color:#B9AE96;font-family:'IBM Plex Mono',monospace;font-size:22px;text-align:center;gap:10px;padding:40px}
+.foto .velo{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,22,31,.92) 0%,rgba(7,22,31,.55) 42%,rgba(7,22,31,0) 70%)}
+.foto .texto{position:absolute;left:90px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
+.foto.contain figure{left:48%;background:#07161F}
+.foto.contain figure img{object-fit:contain}
+.foto.contain .velo{display:none}
+.foto.contain .texto{width:620px}
+.foto .credito{position:absolute;right:24px;bottom:18px;font-family:'IBM Plex Mono',monospace;font-size:14px;color:rgba(239,230,210,.7);background:rgba(7,22,31,.6);padding:4px 10px;border-radius:6px}
+.dato{background:var(--sonda);border:1px solid var(--linea);border-radius:18px;padding:22px 24px}
+.dato .n{font-family:'Archivo Black',sans-serif;font-size:74px;line-height:1;color:var(--boya)}
+.dato .t{font-size:23px;line-height:1.35;margin-top:8px}
+.dato .c{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--tenue);margin-top:10px}
+.biblio li{font-size:19px;line-height:1.45;margin:0 0 12px 0;list-style:none;padding-left:26px;position:relative;color:var(--carta)}
+.biblio li::before{content:"›";position:absolute;left:4px;color:var(--boya)}
+.biblio i{color:var(--tenue)}
+
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--linea2);background:#000 center/cover no-repeat;cursor:pointer}
+.video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,31,0) 55%,rgba(7,22,31,.85))}
+.video .play{position:absolute;left:50%;top:50%;width:110px;height:76px;margin:-38px 0 0 -55px;border-radius:18px;background:rgba(232,98,58,.92);z-index:1}
+.video .play::before{content:"";position:absolute;left:44px;top:22px;border-left:30px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.video .rot{position:absolute;left:18px;right:18px;bottom:14px;z-index:1;font-family:'IBM Plex Mono',monospace;font-size:15px;color:#EFE6D2}
+.video .rot a{color:var(--boya)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.biblio li{font-size:16px;margin-bottom:9px;break-inside:avoid}
+</style>
+<style>
+.shot{border-radius:14px;border:1px solid var(--linea2);display:block;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.num4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.num4 .dato .n{font-size:50px}
+.num4 .dato .t{font-size:19px}
+.lec{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+table.mapa{border-collapse:separate;border-spacing:6px;width:100%;font-size:19px}
+table.mapa th{font-family:'IBM Plex Mono',monospace;font-size:15px;letter-spacing:.08em;color:var(--tenue);font-weight:500;text-align:left;padding:4px 8px}
+table.mapa td{background:var(--sonda);border:1px solid var(--linea);border-radius:10px;padding:10px 10px;line-height:1.25;height:70px;vertical-align:top}
+table.mapa td.y{border-color:var(--marea);color:var(--carta)}
+table.mapa td.o{border:2px dashed var(--boya);background:rgba(240,180,65,.06);color:var(--boya)}
+table.mapa td.n{color:#5d6d74}
+.os .card{padding:16px 18px}
+.os .card h3{font-size:22px;margin-bottom:4px}
+.os .card p{font-size:17px;line-height:1.35}
+.os .card .k{font-size:13px}
+ul.lista.yasi li{font-size:27px;margin:18px 0}
+.grid3 .card p{font-size:23px}
+.grid2 .card p{font-size:24px}
+.grid2 .card h3{font-size:30px}
+a{color:var(--boya)}
+</style>
+</head>
+<body>
+<div class="escenario"><div class="lienzo" id="lienzo">
+
+<!-- 1 · PORTADA -->
+<section class="slide" data-sec="Apertura">
+  <div class="eyebrow">IA aplicada a la producción pesquera · <b>Clase 10</b> · Cierre y hoja de ruta</div>
+  <h1 style="margin-top:40px">Del aula<br>al <em>muelle</em></h1>
+  <p class="lead" style="margin-top:34px">Proyectos reales construidos con lo que vimos, herramientas abiertas que ya existen y <b>una fábrica de ideas para su propio trabajo</b>.</p>
+  <svg width="1420" height="200" viewBox="0 0 1420 200" style="position:absolute;left:90px;bottom:90px" aria-label="Del curso a la industria: dato, modelo, decisión">
+    <g class="arch" font-weight="700" font-size="28">
+      <rect x="0" y="40" width="300" height="100" rx="16" fill="#0E2C3D" stroke="#6FA8DC" stroke-width="3"/><text x="150" y="98" text-anchor="middle" fill="#6FA8DC">Lo que vimos</text>
+      <rect x="560" y="40" width="300" height="100" rx="16" fill="#0E2C3D" stroke="#48B39C" stroke-width="3"/><text x="710" y="98" text-anchor="middle" fill="#48B39C">Lo construido</text>
+      <rect x="1120" y="40" width="300" height="100" rx="16" fill="#164055" stroke="#F0B441" stroke-width="3"/><text x="1270" y="98" text-anchor="middle" fill="#F0B441">Su próxima idea</text>
+    </g>
+    <path d="M305 90 H550" stroke="#B9AE96" stroke-width="3" stroke-dasharray="10 8"/><path d="M548 82 L562 90 L548 98 Z" fill="#B9AE96"/>
+    <path d="M865 90 H1110" stroke="#B9AE96" stroke-width="3" stroke-dasharray="10 8"/><path d="M1108 82 L1122 90 L1108 98 Z" fill="#B9AE96"/>
+  </svg>
+  <div class="pie"><span>Ariel Giamportone · Soraya Corvalán</span><span>15/12/2026 · 18:00</span></div>
+  <aside class="nota"><h4>+0:00 · Portada (1 min)</h4>«Última clase. No vamos a repasar diapositivas viejas: vamos a ver qué se construye con lo que aprendimos, y a salir con una idea propia.» Teclas: <b>→</b> avanzar · <b>F</b> pantalla completa · <b>N</b> notas.</aside>
+</section>
+
+<!-- 2 · CIRCUITO -->
+<section class="slide" data-sec="Apertura">
+  <div class="eyebrow">Dónde estamos · <b>el circuito completo</b></div>
+  <h2>Nueve clases, <em>un circuito</em></h2>
+    <svg width="1600" height="740" viewBox="0 140 1600 740" style="position:absolute;left:0;top:160px" aria-label="Circuito del curso: de la clase 1 a la 9, y la IA en cada tramo"><defs><marker id="fl" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F0B441"/></marker></defs><circle cx="800" cy="545" r="235" fill="none" stroke="rgba(239,230,210,.18)" stroke-width="6"/><path d="M849.0 315.2 A235 235 0 0 1 910.2 337.4" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M985.3 400.4 A235 235 0 0 1 1017.8 456.8" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M1034.9 553.3 A235 235 0 0 1 1023.5 617.5" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M974.6 702.3 A235 235 0 0 1 924.6 744.2" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M832.6 777.7 A235 235 0 0 1 767.4 777.7" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M675.4 744.2 A235 235 0 0 1 625.4 702.3" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M576.5 617.5 A235 235 0 0 1 565.1 553.3" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M582.2 456.8 A235 235 0 0 1 614.7 400.4" fill="none" stroke="rgba(240,180,65,.55)" stroke-width="4" marker-end="url(#fl)"/><path d="M689.8 337.4 A235 235 0 0 1 751.0 315.2" fill="none" stroke="#F0B441" stroke-width="6" marker-end="url(#fl)"/><circle cx="800.0" cy="310.0" r="34" fill="#0E2C3D" stroke="#6FA8DC" stroke-width="3"/><text x="800.0" y="318.0" text-anchor="middle" font-size="21" font-weight="700" fill="#6FA8DC" class="arch">C1</text><text x="800.0" y="212.0" text-anchor="middle" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">El dato como activo</text><text x="800.0" y="238.0" text-anchor="middle" font-size="15.5" fill="#B9AE96">La operación ya es una fábrica</text><text x="800.0" y="258.0" text-anchor="middle" font-size="15.5" fill="#B9AE96">de datos</text><circle cx="951.1" cy="365.0" r="34" fill="#0E2C3D" stroke="#6FA8DC" stroke-width="3"/><text x="951.1" y="373.0" text-anchor="middle" font-size="21" font-weight="700" fill="#6FA8DC" class="arch">C2</text><text x="1003.1" y="359.0" text-anchor="start" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Entender la IA</text><text x="1003.1" y="385.0" text-anchor="start" font-size="15.5" fill="#B9AE96">Modelos de lenguaje y</text><text x="1003.1" y="405.0" text-anchor="start" font-size="15.5" fill="#B9AE96">multimodales: leen texto,</text><text x="1003.1" y="425.0" text-anchor="start" font-size="15.5" fill="#B9AE96">imágenes y audio</text><circle cx="1031.4" cy="504.2" r="34" fill="#0E2C3D" stroke="#6FA8DC" stroke-width="3"/><text x="1031.4" y="512.2" text-anchor="middle" font-size="21" font-weight="700" fill="#6FA8DC" class="arch">C3</text><text x="1083.4" y="498.2" text-anchor="start" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Pedir bien</text><text x="1083.4" y="524.2" text-anchor="start" font-size="15.5" fill="#B9AE96">Asistentes con herramientas:</text><text x="1083.4" y="544.2" text-anchor="start" font-size="15.5" fill="#B9AE96">consultan datos, no solo</text><text x="1083.4" y="564.2" text-anchor="start" font-size="15.5" fill="#B9AE96">conversan</text><circle cx="1003.5" cy="662.5" r="34" fill="#0E2C3D" stroke="#48B39C" stroke-width="3"/><text x="1003.5" y="670.5" text-anchor="middle" font-size="21" font-weight="700" fill="#48B39C" class="arch">C4</text><text x="1055.5" y="656.5" text-anchor="start" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Capturar</text><text x="1055.5" y="682.5" text-anchor="start" font-size="15.5" fill="#B9AE96">La IA lee partes, fotos y</text><text x="1055.5" y="702.5" text-anchor="start" font-size="15.5" fill="#B9AE96">sensores que antes se tipeaban</text><circle cx="880.4" cy="765.8" r="34" fill="#0E2C3D" stroke="#48B39C" stroke-width="3"/><text x="880.4" y="773.8" text-anchor="middle" font-size="21" font-weight="700" fill="#48B39C" class="arch">C5</text><text x="932.4" y="759.8" text-anchor="start" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Ordenar · ETL</text><text x="932.4" y="785.8" text-anchor="start" font-size="15.5" fill="#B9AE96">Agentes de datos limpian,</text><text x="932.4" y="805.8" text-anchor="start" font-size="15.5" fill="#B9AE96">normalizan y cargan</text><circle cx="719.6" cy="765.8" r="34" fill="#0E2C3D" stroke="#F0B441" stroke-width="3"/><text x="719.6" y="773.8" text-anchor="middle" font-size="21" font-weight="700" fill="#F0B441" class="arch">C6</text><text x="667.6" y="759.8" text-anchor="end" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Predecir</text><text x="667.6" y="785.8" text-anchor="end" font-size="15.5" fill="#B9AE96">Modelos más capaces y más</text><text x="667.6" y="805.8" text-anchor="end" font-size="15.5" fill="#B9AE96">baratos de entrenar</text><circle cx="596.5" cy="662.5" r="34" fill="#0E2C3D" stroke="#F0B441" stroke-width="3"/><text x="596.5" y="670.5" text-anchor="middle" font-size="21" font-weight="700" fill="#F0B441" class="arch">C7</text><text x="544.5" y="656.5" text-anchor="end" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Ver</text><text x="544.5" y="682.5" text-anchor="end" font-size="15.5" fill="#B9AE96">Visión en tiempo real con</text><text x="544.5" y="702.5" text-anchor="end" font-size="15.5" fill="#B9AE96">modelos preentrenados</text><circle cx="568.6" cy="504.2" r="34" fill="#0E2C3D" stroke="#E8623A" stroke-width="3"/><text x="568.6" y="512.2" text-anchor="middle" font-size="21" font-weight="700" fill="#E8623A" class="arch">C8</text><text x="516.6" y="498.2" text-anchor="end" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Actuar</text><text x="516.6" y="524.2" text-anchor="end" font-size="15.5" fill="#B9AE96">Agentes que usan herramientas;</text><text x="516.6" y="544.2" text-anchor="end" font-size="15.5" fill="#B9AE96">MCP como enchufe común</text><circle cx="648.9" cy="365.0" r="40" fill="#164055" stroke="#E8623A" stroke-width="5"/><text x="648.9" y="373.0" text-anchor="middle" font-size="24" font-weight="700" fill="#E8623A" class="arch">C9</text><text x="590.9" y="359.0" text-anchor="end" font-size="25" fill="#EFE6D2" class="arch" font-weight="700">Mirar y decidir</text><text x="590.9" y="385.0" text-anchor="end" font-size="15.5" fill="#B9AE96">BI conversacional y agentes</text><text x="590.9" y="405.0" text-anchor="end" font-size="15.5" fill="#B9AE96">siempre activos</text><text x="800" y="512" text-anchor="middle" font-size="34" fill="#F0B441" class="arch" font-weight="700">C10 · ¿Y ahora?</text><text x="800" y="550" text-anchor="middle" font-size="18" fill="#EFE6D2">el circuito ya lo tienen</text><text x="800" y="576" text-anchor="middle" font-size="18" fill="#EFE6D2">hoy: qué se construye con él</text><text x="800" y="614" text-anchor="middle" font-size="16" fill="#48B39C">en su trabajo, desde el lunes</text></svg>
+  <aside class="nota"><h4>+1:00 · El circuito (3 min)</h4>Recorrelo rápido en sentido horario: el dato como activo (1), entender la IA (2), pedirle bien (3), capturar (4), ordenar (5), predecir (6), ver (7), actuar (8), mirar y decidir (9). «Ya tienen el circuito completo. Hoy la pregunta es otra: <b>¿qué se construye con esto, en el trabajo de cada uno?</b>»</aside>
+</section>
+
+<!-- 3 · CÓMO LEER UN PROYECTO -->
+<section class="slide" data-sec="Apertura">
+  <div class="eyebrow">Una sola lente para toda la clase</div>
+  <h2>Cada proyecto, <em>cinco preguntas</em></h2>
+  <div class="grid5" style="margin-top:20px">
+    <div class="regla" style="border-top-color:var(--transito)"><div class="n">01</div><div class="t">¿Qué pregunta responde?</div><div class="e">Una decisión concreta de alguien del sector. <b>Si no hay pregunta, no hay proyecto.</b></div></div>
+    <div class="regla" style="border-top-color:var(--marea)"><div class="n">02</div><div class="t">¿Con qué dato?</div><div class="e">Público, propio o de sensores. <b>Y cómo se verificó.</b></div></div>
+    <div class="regla"><div class="n">03</div><div class="t">¿Qué hace la IA?</div><div class="e">Leer, ordenar, predecir, ver, actuar o responder. <b>Una o varias.</b></div></div>
+    <div class="regla" style="border-top-color:var(--langostino)"><div class="n">04</div><div class="t">¿Contra qué se compara?</div><div class="e">Lo que ya se hacía. <b>Si no le gana a lo simple, no sirve.</b></div></div>
+    <div class="regla" style="border-top-color:#b48ce0"><div class="n">05</div><div class="t">¿Quién responde?</div><div class="e">La persona que firma la decisión. <b>La IA no firma.</b></div></div>
+  </div>
+  <aside class="nota"><h4>+4:00 · La lente (2 min)</h4>Son las cinco preguntas de auditor de la clase 8 y 9, ahora para leer proyectos. Pedí que las usen para cada caso que vamos a ver y, al final, para su propia idea.</aside>
+</section>
+
+<!-- 4 · SECCIÓN 1 -->
+<section class="slide seccion" data-sec="Construido acá">
+  <div class="eyebrow">Parte 1</div>
+  <p class="frase" style="font-size:84px;margin-top:140px">Construido acá,<br><span style="color:var(--boya)">con datos argentinos.</span></p>
+  <p class="lead" style="margin-top:44px">Proyectos abiertos de Ariel y de PesquerosEnIA que usan las mismas piezas del curso.</p>
+  <div class="num">1</div>
+  <aside class="nota"><h4>+6:00 · Parte 1 (≈45 min con demos)</h4>Aclaralo: no son productos comerciales; son proyectos abiertos, con código público, hechos con las herramientas que vieron. La idea es mostrar que esto <b>se puede hacer</b> desde acá.</aside>
+</section>
+
+<!-- 5 · MARARG -->
+<section class="slide" data-sec="Construido acá">
+  <div class="eyebrow">Proyecto · <b>MarArg</b> · clases 1, 4, 5, 6 y 9</div>
+  <h2>Desembarques desde 1989, <em>limpios y con pronóstico</em></h2>
+  <div class="cols" style="margin-top:6px">
+    <div class="col" style="flex:1">
+      <p class="sub" style="color:var(--carta);font-size:24px">Los desembarques oficiales de 1989 a hoy, por puerto, especie y flota. Se actualiza solo cada mes y pronostica <b style="color:var(--boya)">26 series a 12 meses</b>, mostrando su error.</p>
+      <div class="grid2" style="margin-top:18px;gap:14px">
+        <div class="dato"><div class="n" style="font-size:44px">835.826 t</div><div class="t" style="font-size:18px">desembarcadas en 2025 (823.283 t en 2024)</div></div>
+        <div class="dato"><div class="n" style="font-size:44px">40 %</div><div class="t" style="font-size:18px">de lo descargado pasa por Mar del Plata</div></div>
+        <div class="dato"><div class="n" style="font-size:44px">98 %</div><div class="t" style="font-size:18px">de lo descargado en Rawson en 2025 fue langostino</div></div>
+        <div class="dato"><div class="n" style="font-size:44px">151/161</div><div class="t" style="font-size:18px">buques con cuota tienen actividad AIS identificada</div></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1.15"><img class="shot" src="img/mararg_serie_total.jpg" alt="Serie de desembarques mensuales 2010-2026 en MarArg" style="margin-top:4px"><img class="shot" src="img/mararg_puertos.jpg" alt="Diez puertos con más desembarques y su variación interanual" style="margin-top:14px"></div>
+  </div>
+  <div class="fuente">MarArg v2.1 (README, datos hasta nov. 2026) · MAGyP (datos.gob.ar, CC BY 4.0), SSPyA, Disposición SSPyA 1/2026, Global Fishing Watch</div>
+  <aside class="nota"><h4>+7:00 · MarArg (4 min)</h4>Pregunta: <b>¿cuánto, dónde, de qué especie y con qué flota se descarga, y qué viene?</b> Datos públicos (MAGyP, SSPyA, cuotas CITC, AIS de GFW). Para quién: plantas que planifican materia prima, puertos que miden su dependencia de una especie (Rawson: 98 % langostino), gestores. Demo: <b>mararg.streamlit.app</b> (abrila 10 min antes: duerme). La web de Pages y la API de Render pueden no responder; usá las capturas. No muestres la ficha de concentración de cuota por titular (nombra empresas).</aside>
+</section>
+
+<!-- 6 · LECCIÓN MARARG -->
+<section class="slide" data-sec="Construido acá">
+  <div class="eyebrow">La parte que no se ve en la demo · <b>clases 5 y 6</b></div>
+  <h2>Primero no predecía. <em>Y estaba bien decirlo.</em></h2>
+  <div class="cols" style="margin-top:6px">
+    <div class="col" style="flex:.9">
+      <div class="card" style="border-left:6px solid var(--langostino)"><div class="k">2024 · primera versión</div><p>Regresión, bosque aleatorio y redes neuronales con partición al azar: <b>R² entre −0,18 y 0,02</b>. Es decir, no predecían.</p></div>
+      <div class="card" style="border-left:6px solid var(--boya);margin-top:14px"><div class="k">El dato venía cruzado</div><p>Una tabla oficial 2010–2019 traía las filas mezcladas: <b>45.000 t</b> de langostino en 2017 contra <b>243.000 t</b> de la Subsecretaría. Se detectó validando contra la fila Total.</p></div>
+      <div class="card" style="border-left:6px solid var(--marea);margin-top:14px"><div class="k">Hoy</div><p>Tres modelos de series de tiempo evaluados en 36 orígenes contra el <b>ingenuo</b> (mismo mes del año anterior). El hueco 2000–2009 se muestra, no se rellena.</p></div>
+    </div>
+    <div class="col" style="flex:1.2"><img class="shot" src="img/mararg_pronostico.jpg" alt="Error de pronóstico a 12 meses por serie: ingenuo, ETS y SARIMA"><p class="sub" style="margin-top:12px;font-size:20px">Barra más baja que la gris = el modelo mejora a repetir el año anterior. En <b style="color:var(--carta)">langostino y Rawson</b> casi no mejora: también se publica.</p></div>
+  </div>
+  <div class="fuente">MarArg (README y documentación del repo público)</div>
+  <aside class="nota"><h4>+11:00 · La lección (3 min)</h4>Este es el mensaje más fuerte de la parte 1. Clase 5: <b>validar contra los totales</b> encontró un error en una tabla oficial. Clase 6: <b>comparar contra lo simple</b> (el ingenuo) evita vender humo. «Un modelo que no le gana a repetir el año pasado no se usa, aunque tenga redes neuronales.»</aside>
+</section>
+
+<!-- 7 · CFP AUDIT -->
+<section class="slide" data-sec="Construido acá">
+  <div class="eyebrow">Proyecto · <b>CFP Audit Intelligence</b> · clases 2, 3, 5, 8 y 9</div>
+  <h2>¿La cuota respeta <em>lo que dice la ciencia?</em></h2>
+  <div class="cols" style="margin-top:6px">
+    <div class="col" style="flex:.85">
+      <p class="sub" style="color:var(--carta);font-size:23px">Lee las actas públicas del Consejo Federal Pesquero, las cruza con la recomendación del INIDEP y con la captura real, y marca un <b style="color:var(--boya)">semáforo</b>.</p>
+      <div class="grid2" style="margin-top:14px;gap:12px">
+        <div class="dato"><div class="n" style="font-size:44px">68</div><div class="t" style="font-size:18px">actas y 754 resoluciones (2024–25)</div></div>
+        <div class="dato"><div class="n" style="font-size:44px">492</div><div class="t" style="font-size:18px">informes técnicos del INIDEP leídos</div></div>
+        <div class="dato"><div class="n" style="font-size:44px">474</div><div class="t" style="font-size:18px">análisis hechos con IA</div></div>
+        <div class="dato"><div class="n" style="font-size:44px">1003</div><div class="t" style="font-size:18px">pruebas automáticas</div></div>
+      </div>
+      <div class="card" style="margin-top:14px;border-left:6px solid var(--marea)"><p style="font-size:19px">Lo que habla es la IA, pero con red: si un hallazgo tiene poco anclaje en el texto, lo marca <b>«baja evidencia»</b>. Describe, no acusa.</p></div>
+    </div>
+    <div class="col" style="flex:1.15"><img class="shot" src="img/cfp_informe.jpg" alt="Informe ejecutivo de CFP Audit Intelligence: ciencia, política y realidad"></div>
+  </div>
+  <div class="fuente">CFP Audit Intelligence (Trabajo Final de Máster; README y model card del repo público)</div>
+  <aside class="nota"><h4>+14:00 · CFP Audit (5 min)</h4>El triángulo: <b>ciencia</b> (INIDEP, captura biológicamente aceptable) → <b>política</b> (CFP, cuota aprobada) → <b>realidad</b> (captura desembarcada). Piezas del curso: leer PDF y OCR (C2), system prompt (C3), ETL de 8 fuentes (C5), RAG y análisis con LLM (C8), tablero (C9). Demo: abrí la app de Streamlit 10 min antes. <b>No muestres en pantalla el grafo de empresas ni «entidades beneficiadas»</b>: nombra empresas reales. Pendiente honesto: validación contra un experto (gold set).</aside>
+</section>
+
+<!-- 8 · TRAWL DESIGN LAB -->
+<section class="slide" data-sec="Construido acá">
+  <div class="eyebrow">Proyecto · <b>Trawl Design Lab</b> · clases 1, 6 y 9</div>
+  <h2>De una planilla de 5.500 fórmulas <em>a una app en el celular</em></h2>
+  <div class="cols" style="margin-top:6px">
+    <div class="col" style="flex:.85">
+      <p class="sub" style="color:var(--carta);font-size:23px">El cálculo de redes de arrastre FAO para buques chicos del Canal Beagle, convertido en un motor, una app que <b style="color:var(--boya)">funciona sin señal</b>, una API y un libro.</p>
+      <div class="grid2" style="margin-top:14px;gap:12px">
+        <div class="dato"><div class="n" style="font-size:44px">35</div><div class="t" style="font-size:18px">redes FAO y 1466 componentes</div></div>
+        <div class="dato"><div class="n" style="font-size:44px">28</div><div class="t" style="font-size:18px">errores del Excel original documentados</div></div>
+        <div class="dato"><div class="n" style="font-size:44px">697</div><div class="t" style="font-size:18px">valores del Excel reproducidos</div></div>
+        <div class="dato"><div class="n" style="font-size:44px">×10</div><div class="t" style="font-size:18px">resistencia de 1 a 5 nudos (330 → 3.372 kg)</div></div>
+      </div>
+      <p class="sub" style="margin-top:14px;font-size:20px">¿Le alcanza la potencia? ¿A qué velocidad conviene? ¿Qué tallas retiene el copo?</p>
+    </div>
+    <div class="col" style="flex:1.15"><img class="shot" src="img/trawl_guiado.jpg" alt="Trawl Design Lab: diagnóstico guiado de una red"></div>
+  </div>
+  <div class="fuente">trawl-design-lab y Trawl_net_model_in_Advanced_Excel (README) · arielgiamportone.github.io/trawl-design-lab/app/</div>
+  <aside class="nota"><h4>+19:00 · Trawl Design Lab (4 min)</h4>Mensaje para la industria: <b>todas las empresas tienen una planilla crítica</b> que nadie se anima a tocar. Pasarla a software encontró 28 errores. Demo en vivo (responde bien): la app, modo guiado, cuatro pasos. Los costos que muestra son orientativos.</aside>
+</section>
+
+<!-- 9 · TALLER: MÁS PIEZAS -->
+<section class="slide" data-sec="Construido acá">
+  <div class="eyebrow">Más piezas del taller · <b>cada una es una clase del curso</b></div>
+  <h2>Proyectos chicos, <em>ideas grandes</em></h2>
+  <div class="grid3 os" style="margin-top:8px;gap:16px">
+    <div class="card" style="border-top:5px solid var(--transito)"><div class="k">C4 · AIS · APIGFW</div><h3>Quién pesca, dónde y cuántas horas</h3><p>Cliente de la API de Global Fishing Watch y ETL a tablas. Los ejemplos del repo usan datos sintéticos.</p><p style="color:var(--boya)">→ Monitorear la flota propia o validar trazabilidad para una certificación.</p></div>
+    <div class="card" style="border-top:5px solid var(--marea)"><div class="k">C6 · Selectividad de artes</div><h3>¿Qué talla deja escapar la red?</h3><p>Curvas logísticas con datos de lances: talla de retención del 50 % de 42,6 cm (sobrecopo) a 29,9 cm (tangonera con grilla).</p><p style="color:var(--boya)">→ Mostrar cumplimiento de talla mínima y bajar el descarte.</p></div>
+    <div class="card" style="border-top:5px solid var(--boya)"><div class="k">C2 · C7 · Lectura de documentos</div><h3>Placas de motores y facturas a Excel</h3><p>Reconocimiento de texto en fotos más un modelo de lenguaje que ordena lo leído.</p><p style="color:var(--boya)">→ Inventario de motores y frío; partes de pesca y remitos de descarga.</p></div>
+    <div class="card" style="border-top:5px solid var(--langostino)"><div class="k">C5 · C9 · Inspecciones de campo</div><h3>De la planilla del inspector al tablero</h3><p>Caso real (otro sector, ~1.800 sitios) publicado como demo con datos ficticios: tablero casi en tiempo real e informe mensual automático.</p><p style="color:var(--boya)">→ Inspecciones HACCP y BPM de planta o flota.</p></div>
+    <div class="card" style="border-top:5px solid #b48ce0"><div class="k">C6 · Incertidumbre</div><h3>«¿Y si bajo el esfuerzo un 20 %?»</h3><p>Redes bayesianas que muestran cuánta duda tiene el modelo. Prueba de método con datos sintéticos.</p><p style="color:var(--boya)">→ Escenarios de manejo con el riesgo a la vista.</p></div>
+    <div class="card" style="border-top:5px solid var(--tenue)"><div class="k">C1–C10 · Comunidad</div><h3>PesquerosEnIA</h3><p>Este curso, el de alfabetización de CONIPE 2025 y el de deep learning bayesiano: todo abierto.</p><p style="color:var(--boya)">→ pesquerosenia.github.io</p></div>
+  </div>
+  <div class="fuente">Repos públicos de arielgiamportone y PesquerosEnIA (README de cada uno)</div>
+  <aside class="nota"><h4>+23:00 · Más piezas (4 min)</h4>No los abras todos: elegí uno según quién esté conectado (planta → placas/inspecciones; flota → AIS/selectividad; ciencia → bayesiano). Decí qué es didáctico: APIGFW y el bayesiano usan datos sintéticos; inspecciones es de otro sector con datos ficticios.</aside>
+</section>
+
+<!-- 10 · PORTAL -->
+<section class="slide" data-sec="Construido acá">
+  <div class="eyebrow">Cuando las piezas se juntan · <b>propuesta en preparación</b></div>
+  <h2>Un portal abierto <em>de datos pesqueros</em></h2>
+  <svg width="1420" height="520" viewBox="0 0 1420 520" style="margin-top:4px" aria-label="Fuentes públicas, tres herramientas y un portal para distintos usuarios">
+    <g class="arch" font-size="21" text-anchor="middle">
+      <g fill="#0E2C3D" stroke="rgba(239,230,210,.28)" stroke-width="2">
+        <rect x="0" y="0" width="320" height="76" rx="12"/><rect x="366" y="0" width="320" height="76" rx="12"/><rect x="732" y="0" width="320" height="76" rx="12"/><rect x="1098" y="0" width="320" height="76" rx="12"/>
+      </g>
+      <g fill="#EFE6D2"><text x="160" y="34">MAGyP y Subsecretaría</text><text x="526" y="34">Global Fishing Watch</text><text x="892" y="34">INIDEP y CFP</text><text x="1258" y="34">FAO</text></g>
+      <g fill="#B9AE96" font-size="16"><text x="160" y="58">desembarques desde 1989</text><text x="526" y="58">esfuerzo por AIS</text><text x="892" y="58">recomendaciones, cuotas, actas</text><text x="1258" y="58">planos de redes</text></g>
+      <g stroke-width="3" fill="#164055"><rect x="60" y="150" width="380" height="110" rx="14" stroke="#48B39C"/><rect x="520" y="150" width="380" height="110" rx="14" stroke="#F0B441"/><rect x="980" y="150" width="380" height="110" rx="14" stroke="#6FA8DC"/></g>
+      <g font-weight="700" font-size="26"><text x="250" y="196" fill="#48B39C">MarArg</text><text x="710" y="196" fill="#F0B441">CFP Audit</text><text x="1170" y="196" fill="#6FA8DC">Trawl Design Lab</text></g>
+      <g fill="#EFE6D2" font-size="17"><text x="250" y="226">datos, pronóstico, catálogo común</text><text x="710" y="226">cuota frente a ciencia</text><text x="1170" y="226">diseño y selectividad</text></g>
+      <rect x="60" y="330" width="1300" height="80" rx="14" fill="#0E2C3D" stroke="#E8623A" stroke-width="3"/>
+      <text x="710" y="368" font-weight="700" font-size="26" fill="#E8623A">Portal abierto</text><text x="710" y="396" font-size="17" fill="#EFE6D2">cada dato con su fuente, su fecha y su error · se usa desde el celular · costo de infraestructura: 0 USD por mes</text>
+      <g fill="#B9AE96" font-size="18"><text x="230" y="470">autoridades y CFP</text><text x="530" y="470">puertos y provincias</text><text x="830" y="470">armadores y plantas</text><text x="1130" y="470">docencia e investigación</text></g>
+    </g>
+    <g stroke="#B9AE96" stroke-width="2" fill="none"><path d="M160 78 V148"/><path d="M526 78 L300 148"/><path d="M892 78 L740 148"/><path d="M1258 78 L1200 148"/><path d="M440 205 H518"/><path d="M250 262 V328"/><path d="M710 262 V328"/><path d="M1170 262 V328"/><path d="M230 412 V448"/><path d="M530 412 V448"/><path d="M830 412 V448"/><path d="M1130 412 V448"/></g>
+  </svg>
+  <div class="fuente">Propuesta de portal (documento interno de Ariel Giamportone, dic. 2026) · las tres herramientas son públicas</div>
+  <aside class="nota"><h4>+27:00 · El portal (3 min)</h4>Es una <b>propuesta en preparación</b>: no la presentes como algo avalado ni publicado. Principios: la pregunta primero, el error a la vista, cada dato citable, uso en el celular. Lección de la clase 5: <b>un catálogo común</b> (110 especies, 26 puertos, 9 flotas) hace que tres herramientas distintas hablen el mismo idioma. Disparador: «¿qué pasaría si su cámara o su puerto juntara las herramientas que ya tiene?»</aside>
+</section>
+
+<!-- 11 · DEMOS -->
+<section class="slide" data-sec="Construido acá">
+  <div class="eyebrow">Para abrir ahora · <b>o después de la clase</b></div>
+  <h2>Pruébenlos <em>ustedes</em></h2>
+  <div class="grid3" style="margin-top:16px">
+    <div class="card" style="border-top:6px solid var(--marea)"><div class="k">MarArg</div><h3>mararg.streamlit.app</h3><p>Elegí su puerto o su especie y mirá el pronóstico y su error.</p></div>
+    <div class="card" style="border-top:6px solid var(--boya)"><div class="k">CFP Audit Intelligence</div><h3>Informe ejecutivo</h3><p>La historia en una página: ¿se respeta el límite científico? Repo: github.com/arielgiamportone/cfp-audit-intelligence</p></div>
+    <div class="card" style="border-top:6px solid var(--transito)"><div class="k">Trawl Design Lab</div><h3>arielgiamportone.github.io/trawl-design-lab/app/</h3><p>Modo guiado: buque, red, operación y diagnóstico en cuatro pasos.</p></div>
+  </div>
+  <div class="grid3" style="margin-top:18px"><img class="shot" src="img/mararg_serie_total.jpg" alt="MarArg: serie de desembarques"><img class="shot" src="img/cfp_inicio.jpg" alt="CFP Audit Intelligence: pantalla de inicio"><img class="shot" src="img/trawl_3d.jpg" alt="Trawl Design Lab: simulación de la red en 3D"></div>
+  <p class="lead" style="margin-top:22px;font-size:26px">Pregunta para el chat: <b>¿cuál de los tres serviría en su trabajo, y qué le cambiarían?</b></p>
+  <aside class="nota"><h4>+30:00 · Demos (10–15 min)</h4>Hacé la demo en vivo de uno o dos (Trawl Design Lab responde siempre; las apps de Streamlit hay que despertarlas antes). Mientras tanto, que respondan en el chat la pregunta de la diapositiva. Soraya puede leer y agrupar las respuestas.</aside>
+</section>
+
+<!-- 12 · LO QUE APRENDÍ -->
+<section class="slide" data-sec="Construido acá">
+  <div class="eyebrow">Construyendo se aprende · <b>cinco lecciones</b></div>
+  <h2>Lo que no está <em>en el código</em></h2>
+  <div class="grid5" style="margin-top:18px">
+    <div class="regla" style="border-top-color:var(--marea)"><div class="n">01</div><div class="t">El dato oficial también falla</div><div class="e">Validá contra los totales <b>antes</b> de modelar.</div></div>
+    <div class="regla" style="border-top-color:var(--transito)"><div class="n">02</div><div class="t">Compará con lo simple</div><div class="e">Si no le gana al año anterior, <b>no se usa</b>.</div></div>
+    <div class="regla"><div class="n">03</div><div class="t">Mostrá el error</div><div class="e">Un pronóstico sin intervalo es <b>una opinión</b>.</div></div>
+    <div class="regla" style="border-top-color:var(--langostino)"><div class="n">04</div><div class="t">La IA lee, la persona firma</div><div class="e">Marcá lo que tiene <b>poca evidencia</b>.</div></div>
+    <div class="regla" style="border-top-color:#b48ce0"><div class="n">05</div><div class="t">La plata no es el límite</div><div class="e">Todo esto corre con <b>herramientas gratuitas</b>. El límite es la pregunta.</div></div>
+  </div>
+  <aside class="nota"><h4>+45:00 · Lecciones (3 min)</h4>Cerrá la parte 1 con esto. Cada lección es una clase: 1 → C5, 2 y 3 → C6, 4 → C8 y C9, 5 → C1 (el dato como activo, no la tecnología).</aside>
+</section>
+
+<!-- 13 · SECCIÓN 2 -->
+<section class="slide seccion" data-sec="Afuera">
+  <div class="eyebrow">Parte 2</div>
+  <p class="frase" style="font-size:84px;margin-top:140px">No hace falta<br><span style="color:var(--boya)">empezar de cero.</span></p>
+  <p class="lead" style="margin-top:44px">Herramientas abiertas que hoy usan gobiernos, institutos y empresas, listas para adaptar.</p>
+  <div class="num">2</div>
+  <aside class="nota"><h4>+48:00 · Parte 2 (10 min)</h4>«Antes de construir, buscá si alguien ya lo hizo y lo liberó.»</aside>
+</section>
+
+<!-- 14 · OPEN SOURCE -->
+<section class="slide" data-sec="Afuera">
+  <div class="eyebrow">Código abierto en GitHub · <b>por tramo del circuito</b></div>
+  <h2>Lo que ya existe <em>afuera</em></h2>
+  <div class="grid3 os" style="margin-top:4px;gap:14px">
+    <div class="card" style="border-top:5px solid var(--transito)"><div class="k">Capturar · AIS</div><h3>Global Fishing Watch</h3><p>Clientes oficiales para Python y R: esfuerzo, encuentros, entradas a puerto y apagados de AIS.</p></div>
+    <div class="card" style="border-top:5px solid var(--transito)"><div class="k">Capturar · satélite</div><h3>Copernicus Marine Toolbox</h3><p>Temperatura, clorofila y corrientes oficiales de Copernicus, para sumar al modelo de zonas de pesca.</p></div>
+    <div class="card" style="border-top:5px solid var(--marea)"><div class="k">Predecir · corrientes</div><h3>Parcels</h3><p>Simula hacia dónde llevan las corrientes larvas, derrames o redes perdidas.</p></div>
+    <div class="card" style="border-top:5px solid var(--boya)"><div class="k">Ver · video</div><h3>VIAME (NOAA y Kitware)</h3><p>Anotar video y entrenar detectores y contadores de peces sin programar mucho. El más maduro.</p></div>
+    <div class="card" style="border-top:5px solid var(--boya)"><div class="k">Ver · especies</div><h3>Fishial y FathomNet</h3><p>Reconocer la especie en una foto; base abierta de imágenes submarinas para entrenar.</p></div>
+    <div class="card" style="border-top:5px solid var(--boya)"><div class="k">Ver · satélite</div><h3>Skylight (Ai2)</h3><p>Modelos que detectan buques en imágenes satelitales: los «barcos oscuros» sin AIS.</p></div>
+    <div class="card" style="border-top:5px solid #b48ce0"><div class="k">Decidir · stocks</div><h3>Stock Synthesis (NOAA)</h3><p>El motor estándar de evaluación de stocks, abierto y reproducible.</p></div>
+    <div class="card" style="border-top:5px solid var(--langostino)"><div class="k">Actuar · agentes</div><h3>OceanMCP</h3><p>Servidores MCP para preguntarle a un asistente por mareas, boyas y oleaje. El mismo enchufe que Fishy.</p></div>
+    <div class="card" style="border-top:5px solid var(--langostino)"><div class="k">Mirar · estadísticas</div><h3>Calipseo (FAO)</h3><p>Plataforma de la FAO para que una autoridad pesquera publique sus estadísticas de captura.</p></div>
+  </div>
+  <div class="fuente">Repos en GitHub, consultados el 15/12/2026: GlobalFishingWatch, mercator-ocean, Parcels-code, VIAME, Wye-Foundation, fathomnet, allenai, nmfs-ost, oceanmodeling, un-fao</div>
+  <aside class="nota"><h4>+50:00 · Lo que existe (6 min)</h4>Datos al 15/12/2026 (gh api): Parcels 379★ y VIAME 349★, ambos con cambios hoy; gfwr 93★; Copernicus Marine Toolbox 80★; Stock Synthesis 46★; Fishial 132★. Disparadores: Copernicus + el modelo de zona de pesca de la C6; VIAME para contar y medir en la cinta (C7); OceanMCP + Fishy (C8); Calipseo como modelo de tablero provincial (C9). No los presentes como recomendación de compra: son puntos de partida. Para conteo de piojo de salmón no hay proyectos abiertos maduros.</aside>
+</section>
+
+<!-- 15 · SECCIÓN 3 -->
+<section class="slide seccion" data-sec="Ahora ustedes">
+  <div class="eyebrow">Parte 3</div>
+  <p class="frase" style="font-size:84px;margin-top:140px">Ahora,<br><span style="color:var(--boya)">su idea.</span></p>
+  <p class="lead" style="margin-top:44px">Un mapa de huecos, una fábrica de ideas y una ficha de cinco líneas.</p>
+  <div class="num">3</div>
+  <aside class="nota"><h4>+56:00 · Parte 3 (≈35 min)</h4>Es el corazón de la clase. Que participen: chat, micrófono o foro.</aside>
+</section>
+
+<!-- 16 · MAPA DE HUECOS -->
+<section class="slide" data-sec="Ahora ustedes">
+  <div class="eyebrow">Eslabón × tramo del circuito · <b>dónde hay casos y dónde hay huecos</b></div>
+  <h2>El mapa <em>de oportunidades</em></h2>
+  <table class="mapa" style="margin-top:2px">
+    <tr><th></th><th>Capturar (C4)</th><th>Ordenar (C5)</th><th>Predecir (C6)</th><th>Ver (C7)</th><th>Actuar (C8)</th><th>Mirar (C9)</th></tr>
+    <tr><th>Mar y flota</th><td class="y">AIS y satélite (GFW)</td><td class="y">MarArg: buques y cuotas</td><td class="y">zonas de pesca, velocidad</td><td class="y">buques oscuros (Skylight)</td><td class="o">¿agente de marea?</td><td class="y">portal Marine Manager</td></tr>
+    <tr><th>Muelle</th><td class="y">balanza y partes</td><td class="y">MarArg: desde 1989</td><td class="y">pronóstico por puerto</td><td class="o">¿foto del desembarque?</td><td class="o">¿alerta declarado vs pesado?</td><td class="y">tablero de descargas</td></tr>
+    <tr><th>Planta</th><td class="y">sensores de frío</td><td class="o">¿un código por lote?</td><td class="o">¿rendimiento por lote?</td><td class="y">cámara en la línea</td><td class="y">agentes de la planta (C8)</td><td class="o">¿tablero de merma?</td></tr>
+    <tr><th>Acuicultura</th><td class="y">oxígeno y temperatura</td><td class="n">—</td><td class="o">¿alimentación óptima?</td><td class="o">¿conteo y talla en jaula?</td><td class="o">¿alarma de oxígeno?</td><td class="y">sala remota (Mowi)</td></tr>
+    <tr><th>Gestión y ciencia</th><td class="y">actas e informes</td><td class="y">CFP Audit: 8 fuentes</td><td class="y">evaluación de stocks</td><td class="y">FathomNet, VIAME</td><td class="o">¿borrador de informe técnico?</td><td class="y">semáforo cuota vs ciencia</td></tr>
+  </table>
+  <p class="sub" style="margin-top:12px;font-size:20px"><span style="color:var(--marea)">■</span> ya hay casos o herramientas · <span style="color:var(--boya)">▭ punteado</span>: huecos donde casi no hay nada abierto en Argentina</p>
+  <aside class="nota"><h4>+57:00 · Mapa de huecos (5 min)</h4>Los casilleros punteados son preguntas, no verdades: «¿alguien ya lo hace en su empresa?». Pedí que cada uno diga en el chat <b>en qué fila trabaja</b>. Con eso arrancan la fábrica de ideas.</aside>
+</section>
+
+<!-- 17 · FÁBRICA DE IDEAS -->
+<section class="slide" data-sec="Ahora ustedes">
+  <div class="eyebrow">Dinámica · <b>10 minutos</b> · desde el celular</div>
+  <h2>La fábrica <em>de ideas</em></h2>
+  <div class="cols" style="margin-top:12px">
+    <div class="col" style="flex:1.2">
+      <ul class="lista">
+        <li>Elegí tu <b style="color:var(--boya)">eslabón</b>, un <b style="color:var(--boya)">dato</b> que ya tengas y una <b style="color:var(--boya)">técnica</b> del curso.</li>
+        <li>La fábrica te propone una idea con su <b style="color:var(--boya)">indicador, umbral y acción</b>, un primer paso de dos semanas y un proyecto real para mirar.</li>
+        <li>Girá hasta que una te haga ruido. <b style="color:var(--boya)">Cambiala</b>: la idea es tuya.</li>
+        <li>Copiala y pegala en el chat o en el foro de la clase.</li>
+      </ul>
+    </div>
+    <div class="col" style="flex:.8">
+      <div class="card" style="text-align:center;border-top:6px solid var(--boya)"><div class="k">Abrir</div><p style="font-size:22px;word-break:break-all">pesquerosenia.github.io/<br>curso-ia-produccion-pesquera/<br>interactivos/<b>c10_fabrica_ideas.html</b></p><p class="sub" style="margin-top:10px;font-size:18px">También está en el aula, en la sección de la Clase 10.</p></div>
+    </div>
+  </div>
+  <aside class="nota"><h4>+62:00 · Fábrica de ideas (10–12 min)</h4>Pegá el enlace en el chat. Mientras trabajan, Soraya y vos leen las ideas que van llegando y eligen 3 o 4 para la ronda siguiente.</aside>
+</section>
+
+<!-- 18 · FICHA -->
+<section class="slide" data-sec="Ahora ustedes">
+  <div class="eyebrow">La idea en cinco líneas</div>
+  <h2>Una ficha que <em>cabe en un mensaje</em></h2>
+  <div class="grid5" style="margin-top:18px">
+    <div class="regla" style="border-top-color:var(--transito)"><div class="n">01 · PREGUNTA</div><div class="t">¿Qué decisión mejora?</div><div class="e">«¿Cuánta merluza entra el viernes?»</div></div>
+    <div class="regla" style="border-top-color:var(--marea)"><div class="n">02 · DATO</div><div class="t">¿Qué ya tengo?</div><div class="e">Partes de descarga de tres años, en Excel.</div></div>
+    <div class="regla"><div class="n">03 · TÉCNICA</div><div class="t">¿Qué hace la IA?</div><div class="e">Pronóstico semanal comparado con «la misma semana del año pasado».</div></div>
+    <div class="regla" style="border-top-color:var(--langostino)"><div class="n">04 · ACCIÓN</div><div class="t">Indicador, umbral, acción</div><div class="e">Si el pronóstico baja más de 20 %, se ajustan los turnos del lunes.</div></div>
+    <div class="regla" style="border-top-color:#b48ce0"><div class="n">05 · QUIÉN</div><div class="t">¿Quién responde?</div><div class="e">La jefa de producción. <b>Primer paso:</b> juntar los partes en una tabla.</div></div>
+  </div>
+  <aside class="nota"><h4>+74:00 · Ronda de ideas (15 min)</h4>Leé 3 o 4 fichas del chat o del foro. A cada una aplicale las cinco preguntas de la lente (diapositiva 3) en un minuto. Valorá lo chico y concreto por sobre lo grandioso. El ejemplo de la diapositiva es inventado: aclaralo.</aside>
+</section>
+
+<!-- 19 · ¿Y SI…? -->
+<section class="slide" data-sec="Ahora ustedes">
+  <div class="eyebrow">Disparadores · <b>para el que no sabe por dónde empezar</b></div>
+  <h2>¿Y si…<em>?</em></h2>
+  <div class="cols" style="margin-top:6px">
+    <ul class="lista yasi col" style="margin-top:10px">
+      <li>…la planta supiera <b style="color:var(--boya)">el martes</b> cuánta materia prima entra el viernes?</li>
+      <li>…cada descarga trajera la <b style="color:var(--boya)">foto del parte</b> y nadie tipeara?</li>
+      <li>…el muelle avisara solo las <b style="color:var(--boya)">diferencias que importan</b> entre lo declarado y lo pesado?</li>
+      <li>…la cámara de frío avisara <b style="color:var(--boya)">antes</b> de cortar la cadena?</li>
+      <li>…una cámara en la línea midiera la <b style="color:var(--boya)">talla</b> de cada pieza?</li>
+    </ul>
+    <ul class="lista yasi col" style="margin-top:10px">
+      <li>…el capitán preguntara en castellano <b style="color:var(--boya)">«¿cómo viene el mar mañana en mi zona?»</b>?</li>
+      <li>…cada resolución nueva llegara con un <b style="color:var(--boya)">resumen</b> de cómo afecta a la empresa?</li>
+      <li>…el informe mensual de calidad <b style="color:var(--boya)">se armara solo</b> y la persona solo lo revisara?</li>
+      <li>…un centro acuícola recibiera una <b style="color:var(--boya)">alarma de oxígeno</b> con la acción sugerida?</li>
+      <li>…la planilla crítica de la empresa <b style="color:var(--boya)">tuviera pruebas</b>, como la de las redes?</li>
+    </ul>
+  </div>
+  <aside class="nota"><h4>Disparadores (uso libre)</h4>Usala si la fábrica de ideas no arranca, o para animar la ronda. Cada «¿y si…?» es un casillero del mapa de huecos.</aside>
+</section>
+
+<!-- 20 · SECCIÓN 4 -->
+<section class="slide seccion" data-sec="Hoja de ruta">
+  <div class="eyebrow">Parte 4</div>
+  <p class="frase" style="font-size:84px;margin-top:140px">El lunes,<br><span style="color:var(--boya)">¿qué hago?</span></p>
+  <p class="lead" style="margin-top:44px">Qué conviene empezar ya, qué probar en piloto y un primer paso por perfil.</p>
+  <div class="num">4</div>
+  <aside class="nota"><h4>+90:00 · Parte 4 (15 min)</h4>Bajá a tierra todo lo anterior.</aside>
+</section>
+
+<!-- 21 · VIABILIDAD -->
+<section class="slide" data-sec="Hoja de ruta">
+  <div class="eyebrow">Impacto × esfuerzo · <b>la fruta baja primero</b></div>
+  <h2>¿Por dónde <em>empiezo?</em></h2>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card" style="border-top:6px solid var(--marea)"><div class="k">Empezar ya · semanas</div><h3>Bajo costo, alto impacto</h3><ul class="lista" style="margin-top:6px"><li style="font-size:21px">Asistente de IA para informes y resúmenes</li><li style="font-size:21px">Tablero con indicador, umbral y acción</li><li style="font-size:21px">Datos abiertos: GFW, Copernicus, MarArg</li><li style="font-size:21px">Leer documentos y fotos a tabla</li></ul></div>
+    <div class="card" style="border-top:6px solid var(--boya)"><div class="k">Piloto · meses</div><h3>Necesita datos propios</h3><ul class="lista" style="margin-top:6px"><li style="font-size:21px">Pronóstico de materia prima o de demanda</li><li style="font-size:21px">Cámara en un punto de la línea</li><li style="font-size:21px">Alertas de frío o de oxígeno</li><li style="font-size:21px">Un agente con permisos acotados</li></ul></div>
+    <div class="card" style="border-top:6px solid var(--langostino)"><div class="k">Investigar · con socios</div><h3>Alto esfuerzo o riesgo</h3><ul class="lista" style="margin-top:6px"><li style="font-size:21px">Agentes que actúan sin revisión</li><li style="font-size:21px">Visión a bordo (monitoreo electrónico)</li><li style="font-size:21px">Modelos de stock y escenarios</li><li style="font-size:21px">Integrar toda la cadena</li></ul></div>
+  </div>
+  <aside class="nota"><h4>+91:00 · Viabilidad (5 min)</h4>Regla de la clase 8: la autonomía depende de cuánto cuesta deshacer el error. Lo que se puede deshacer fácil, se prueba ya; lo que no, se hace en piloto y con una persona que revisa.</aside>
+</section>
+
+<!-- 22 · HOJA DE RUTA POR PERFIL -->
+<section class="slide" data-sec="Hoja de ruta">
+  <div class="eyebrow">Un primer paso chico, <b>esta semana</b></div>
+  <h2>Hoja de ruta <em>por perfil</em></h2>
+  <div class="grid3" style="margin-top:14px">
+    <div class="card" style="border-top:6px solid var(--transito)"><div class="k">Operación · planta, flota, muelle</div><h3>Ordená un dato</h3><p>Elegí una planilla que se llena todos los días y armale un indicador con umbral. Repasá: simulador «¿Tablero o ruido?» y la Clase 9.</p></div>
+    <div class="card" style="border-top:6px solid var(--marea)"><div class="k">Ciencia · investigación</div><h3>Reproducí un análisis</h3><p>Abrí un notebook del curso en Colab con datos abiertos (AIS, Copernicus, desembarques) y comparalo con lo simple. Repasá: Clases 4 y 6.</p></div>
+    <div class="card" style="border-top:6px solid var(--boya)"><div class="k">Gestión · regulación</div><h3>Pedí la fuente</h3><p>Usá las cinco preguntas de auditor con el próximo informe o tablero que te presenten. Repasá: Clases 8 y 9 y CFP Audit.</p></div>
+  </div>
+  <p class="lead" style="margin-top:28px;font-size:26px">Todo el material queda abierto: <b>github.com/PesquerosEnIA/curso-ia-produccion-pesquera</b></p>
+  <aside class="nota"><h4>+96:00 · Hoja de ruta (5 min)</h4>Pedí a cada uno que escriba en el chat <b>su primer paso concreto</b>, con fecha. El aula y el repo quedan abiertos.</aside>
+</section>
+
+<!-- 23 · LO QUE NO CAMBIA -->
+<section class="slide" data-sec="Hoja de ruta">
+  <div class="eyebrow">Ética y sostenibilidad</div>
+  <h2>Lo que <em>no cambia</em></h2>
+  <div class="grid2" style="margin-top:16px;gap:20px">
+    <div class="card" style="border-left:6px solid var(--marea)"><h3>Dentro de las reglas del recurso</h3><p>La IA optimiza dentro de cuotas, vedas y tallas, nunca en contra.</p></div>
+    <div class="card" style="border-left:6px solid var(--boya)"><h3>Datos con dueño</h3><p>Las posiciones de la flota y los datos de la planta son sensibles: quién los ve, para qué y por cuánto tiempo.</p></div>
+    <div class="card" style="border-left:6px solid var(--langostino)"><h3>Alguien responde</h3><p>Cada decisión tiene una persona que la firma, aunque la proponga un agente.</p></div>
+    <div class="card" style="border-left:6px solid var(--transito)"><h3>Amplifica, no reemplaza</h3><p>El oficio del sector es lo que hace útil a la IA: sin esa mirada, los números no dicen nada.</p></div>
+  </div>
+  <aside class="nota"><h4>+101:00 · Ética (4 min)</h4>Buen momento para darle la palabra a Soraya si quiere sumar.</aside>
+</section>
+
+<!-- 24 · CIERRE SORAYA -->
+<section class="slide seccion" data-sec="Cierre">
+  <div class="eyebrow">Cierre del curso</div>
+  <p class="frase" style="font-size:78px;margin-top:130px">Balance y despedida,<br><span style="color:var(--boya)">con Soraya Corvalán.</span></p>
+  <p class="lead" style="margin-top:44px">Asistencia, certificación y cómo sigue la comunidad.</p>
+  <div class="num">10</div>
+  <aside class="nota"><h4>+105:00 · Soraya (5–10 min)</h4>Dejala proyectada mientras habla Soraya. Si Damián se conecta, que diga unas palabras.</aside>
+</section>
+
+<!-- 25 · GRACIAS -->
+<section class="slide" data-sec="Cierre">
+  <div class="eyebrow">Gracias</div>
+  <h1 style="margin-top:30px;font-size:84px">IA para el sector pesquero,<br><em>desde el sector pesquero</em></h1>
+  <div class="grid3" style="margin-top:46px">
+    <div class="card"><div class="k">Material</div><p>github.com/PesquerosEnIA/<br>curso-ia-produccion-pesquera</p></div>
+    <div class="card"><div class="k">Comunidad</div><p>pesquerosenia.github.io<br>y el grupo de WhatsApp del curso</p></div>
+    <div class="card"><div class="k">El aula</div><p>Queda abierta: grabaciones, simuladores y la fábrica de ideas</p></div>
+  </div>
+  <div class="pie"><span>Ariel Giamportone · Soraya Corvalán · Damián Giacone · Dr. Juan D. González</span><span>UTN FRCh · PesquerosEnIA · 2026</span></div>
+  <aside class="nota"><h4>Cierre</h4>Agradecé a los participantes, a la dirección (Cristina Fernández) y al equipo docente. Invitá a compartir sus ideas en la comunidad.</aside>
+</section>
+
+<!-- 26 · FUENTES -->
+<section class="slide" data-sec="Cierre">
+  <div class="eyebrow">Fuentes de esta clase</div>
+  <h2>Bibliografía</h2>
+  <ul class="biblio" style="margin-top:0;columns:2;column-gap:40px">
+    <li>Giamportone, A. (2026). <i>MarArg: navegando datos</i> (v2.1). github.com/arielgiamportone/MarArg_Navigating_Data_public</li>
+    <li>Giamportone, A. (2026). <i>CFP Audit Intelligence</i> (Trabajo Final de Máster). github.com/arielgiamportone/cfp-audit-intelligence</li>
+    <li>Giamportone, A. (2026). <i>Trawl Design Lab</i>. github.com/arielgiamportone/trawl-design-lab</li>
+    <li>Giamportone, A. Repos APIGFW, Selectividad_artes_de_pesca, transcriptor-placas-asistido, Invoice_extractor, field-inspections-dashboard, fisheries-sustainability-mlops. github.com/arielgiamportone</li>
+    <li>PesquerosEnIA. pesquerosenia.github.io y github.com/PesquerosEnIA</li>
+    <li>Ministerio de Agricultura, Ganadería y Pesca. Desembarques de captura marítima (datos.gob.ar, CC BY 4.0). Subsecretaría de Pesca y Acuicultura: desembarques y Disposición 1/2026.</li>
+    <li>Global Fishing Watch. gfw-api-python-client y gfwr. github.com/GlobalFishingWatch</li>
+    <li>Mercator Ocean. copernicus-marine-toolbox. github.com/mercator-ocean</li>
+    <li>Parcels. github.com/Parcels-code/Parcels</li>
+    <li>VIAME (Kitware y NOAA Fisheries). github.com/VIAME/VIAME</li>
+    <li>Fishial.ai. github.com/Wye-Foundation/Fishial-Fish-Identification · FathomNet (MBARI). github.com/fathomnet/fathomnet-py</li>
+    <li>Allen Institute for AI. rslearn_projects (Skylight). github.com/allenai/rslearn_projects</li>
+    <li>NOAA Fisheries. Stock Synthesis. github.com/nmfs-ost/ss3-source-code</li>
+    <li>OceanMCP. github.com/oceanmodeling/ocean-mcp · FAO. calipseo-shiny. github.com/un-fao/calipseo-shiny</li>
+    <li>Estrellas y actividad de los repos: consulta a la API de GitHub del 15/12/2026.</li>
+  </ul>
+  <aside class="nota"><h4>Bibliografía</h4>No se proyecta salvo que pregunten.</aside>
+</section>
+
+</div></div>
+
+<div class="hud"><i id="barra"></i></div>
+<div class="contador" id="contador"></div>
+<div class="nav"><button type="button" id="bAnt" aria-label="Anterior">←</button><button type="button" id="bSig" aria-label="Siguiente">→</button><button type="button" id="bFull">F · pantalla completa</button><button type="button" id="bNotas">N · notas</button></div>
+<div class="notas" id="notas" aria-live="polite"></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')], lienzo=document.getElementById('lienzo');
+slides.forEach(sl=>{ if(sl.dataset.sinMarca!==undefined) return; const m=document.createElement('div'); m.className='marca'; m.setAttribute('aria-hidden','true');
+  m.innerHTML='<span><img src="../../branding/utn_frch.png" alt=""></span><span><img src="../../branding/pesquerosenia.png" alt=""></span>'; sl.appendChild(m); });
+let i=0;
+function escalar(){ const s=Math.min(innerWidth/1600, innerHeight/900); lienzo.style.transform=`scale(${s})`; }
+function ir(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('activa',k===i));
+  document.getElementById('barra').style.width=(100*(i+1)/slides.length)+'%';
+  document.getElementById('contador').textContent=`${slides[i].dataset.sec||''} · ${i+1} / ${slides.length}`;
+  const nota=slides[i].querySelector('aside.nota'); document.getElementById('notas').innerHTML=nota?nota.innerHTML:'';
+  if(location.hash!=='#'+(i+1)) history.replaceState(null,'','#'+(i+1));
+}
+function full(){ if(!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); }
+function notas(){ document.getElementById('notas').classList.toggle('show'); }
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();ir(i+1);}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();ir(i-1);}
+  else if(e.key==='Home') ir(0); else if(e.key==='End') ir(slides.length-1);
+  else if(e.key==='f'||e.key==='F') full(); else if(e.key==='n'||e.key==='N') notas();
+});
+let x0=null; addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{ if(x0===null) return; const d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>50) ir(i+(d<0?1:-1)); x0=null; });
+document.getElementById('bAnt').onclick=()=>ir(i-1); document.getElementById('bSig').onclick=()=>ir(i+1);
+document.getElementById('bFull').onclick=full; document.getElementById('bNotas').onclick=notas;
+addEventListener('resize',escalar); escalar();
+ir((parseInt(location.hash.slice(1))||1)-1);
+</script>
+<script>
+document.querySelectorAll('.video').forEach(v=>{ const id=v.dataset.yt;
+  v.style.backgroundImage=`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+  v.insertAdjacentHTML('beforeend',`<div class="play" aria-hidden="true"></div><div class="rot">▶ ${v.title} · <a href="https://youtu.be/${id}" target="_blank" rel="noopener">abrir en YouTube ↗</a></div>`);
+  v.addEventListener('click',e=>{ if(e.target.tagName==='A'||v.querySelector('iframe')) return;
+    v.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${v.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`); });
+});
+addEventListener('keydown',()=>setTimeout(()=>document.querySelectorAll('.slide:not(.activa) .video iframe').forEach(f=>f.remove()),0));
+
+
+
+</script>
+</body>
+</html>
