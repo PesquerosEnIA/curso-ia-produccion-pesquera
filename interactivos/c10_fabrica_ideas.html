@@ -74,6 +74,8 @@
     <div class="chips" id="eslabones" role="group" aria-label="Eslabón"></div>
     <div class="paso"><span class="nro">2</span>¿Qué parte del circuito querés usar?</div>
     <div class="chips" id="tecnicas" role="group" aria-label="Técnica"></div>
+    <div class="paso"><span class="nro">3</span>¿Cómo usás la IA? <span style="font-weight:600;color:var(--gris)">(ajusta el prompt del proyecto)</span></div>
+    <div class="chips" id="modos" role="group" aria-label="Cómo usás la IA"></div>
     <div class="acciones">
       <button class="btn pri" id="bGirar" type="button">🎲 Proponeme una idea</button>
       <button class="btn ter" id="bSorpresa" type="button">Sorprendeme (cualquier eslabón)</button>
@@ -110,13 +112,16 @@
     </div>
     <div class="acciones" style="margin-top:12px">
       <button class="btn sec" id="bCopiar" type="button" disabled>📋 Copiar mi ficha</button>
+      <button class="btn pri" id="bProyecto" type="button" disabled>🚀 Armar el proyecto con IA</button>
       <button class="btn ter" id="bOtra" type="button" disabled>Otra del mismo tipo</button>
       <span class="copiado" id="copiado" aria-live="polite"></span>
     </div>
   </div>
 
   <div class="reto">
-    <h2 style="font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px">Reto de cierre</h2>
+    <h2 style="font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px">Reto en vivo · de la ficha al proyecto</h2>
+    <p><b>🚀 Armar el proyecto con IA</b> copia un prompt de arranque con tu ficha adentro. Pegalo en el asistente que elijas (ChatGPT, Claude, Gemini, Copilot, Le Chat, DeepSeek…) y después <b>pedile lo mismo a un segundo modelo</b> para comparar en qué difieren.</p>
+    <p>En 4 minutos se presenta: <b>la pregunta y para quién · el valor en números (con supuestos a la vista) · qué hizo la IA, con qué modelos y qué salió mal · riesgos y quién responde · el primer paso</b>. No subas datos reales de tu empresa: usá datos públicos o inventados.</p>
     <p>Dejá tu ficha en el <b>chat de la clase</b> o en el <b>foro de la Clase 10</b>. Pasale las cinco preguntas de auditor: ¿qué pregunta responde?, ¿con qué dato?, ¿qué hace la IA?, ¿contra qué se compara?, ¿quién responde?</p>
     <p>La mejor idea no es la más grande: es la que <b>se puede probar en dos semanas</b> con datos que ya tenés.</p>
   </div>
@@ -184,6 +189,15 @@ const IDEAS=[
  ['gestion','actuar','Borrador de informe técnico','¿Se puede tener el primer borrador del informe técnico en horas?','Datos de campañas, desembarques y normativa.','Un agente arma el borrador con tablas y citas; el técnico lo corrige y firma.','Días hasta el borrador.','Más de 5.','Priorizar ese informe.','Técnico responsable.','Elegir un informe que se repite cada año y listar sus secciones.','La firma es del técnico: el agente nunca publica.',['CFP Audit Intelligence: informe ejecutivo',GH+'arielgiamportone/cfp-audit-intelligence']],
  ['gestion','mirar','Semáforo cuota contra ciencia','¿La cuota aprobada respeta la recomendación científica?','Recomendaciones, cuotas y capturas públicas.','Tablero con semáforo y fuente de cada número.','Cuota aprobada sobre la recomendada.','Más de 100 %: amarillo; más de 115 %: rojo.','Pedir el fundamento de la diferencia.','Organismo de gestión.','Armar la tabla de 3 especies para los últimos 5 años.','Descriptivo, no acusatorio: cada número con su fuente.',['CFP Audit Intelligence',GH+'arielgiamportone/cfp-audit-intelligence']]
 ];
+const MODOS=[
+ {id:'web',n:'Chat web o app',d:'ChatGPT, Claude, Gemini, Copilot…',
+  p:`Proponé UN prototipo que pueda armar ahora en el chat, sin programar, y armalo: (a) el prompt de sistema de un asistente con 3 preguntas de prueba, (b) una maqueta de tablero con su indicador, umbral y acción (si tenés lienzo, canvas o artifacts, hacela ahí), (c) un análisis simple con datos públicos (decime cuáles y dónde se consiguen) o (d) el flujo de un agente con sus permisos y lo que nunca puede hacer solo.`},
+ {id:'cli',n:'Terminal (CLI)',d:'Claude Code, Codex CLI, Gemini CLI…',
+  p:`Proponé UN prototipo que funcione y que pueda construir en 25 minutos desde la terminal, y guiame para armarlo: una página HTML autónoma o una app mínima en Python (por ejemplo, Streamlit) con datos de ejemplo inventados y marcados como tales, que muestre el indicador, el umbral y la acción. Dame la estructura de archivos, el código y cómo ejecutarlo. Nada de credenciales ni servicios pagos.`},
+ {id:'ide',n:'Editor (IDE)',d:'Cursor, VS Code con Copilot, Windsurf…',
+  p:`Proponé UN prototipo que funcione y que pueda construir en 25 minutos en mi editor con el asistente integrado, y guiame paso a paso: un notebook o una página HTML autónoma con datos de ejemplo inventados y marcados como tales, que muestre el indicador, el umbral y la acción. Dame el código por partes, cómo probarlo y qué revisar del código que genere la IA.`}
+];
+let selM='web';
 const $=id=>document.getElementById(id);
 let selE=null, selT=null, actual=null, ultimos=[];
 function chips(cont,lista,fn,lbl){
@@ -192,6 +206,7 @@ function chips(cont,lista,fn,lbl){
 }
 chips($('eslabones'),ESL,(id,b)=>{selE=selE===id?null:id;marcar('eslabones',selE,ESL);contar();},x=>`${x.e} ${x.n}`);
 chips($('tecnicas'),TEC,(id,b)=>{selT=selT===id?null:id;marcar('tecnicas',selT,TEC);contar();},x=>`${x.n}<small>${x.c}</small>`);
+chips($('modos'),MODOS,(id)=>{selM=id;marcar('modos',selM,MODOS);},x=>`${x.n}<small>${x.d}</small>`);
 function marcar(cont,sel,lista){[...$(cont).children].forEach((b,k)=>b.setAttribute('aria-pressed',String(lista[k].id===sel)));}
 function candidatos(){return IDEAS.filter(i=>(!selE||i[0]===selE)&&(!selT||i[1]===selT));}
 function contar(){const n=candidatos().length;$('cont').textContent=(selE||selT)?`${n} idea${n===1?'':'s'} con esa combinación. Tocá «Proponeme una idea».`:'Sin filtros: la fábrica elige entre las 42 ideas.';}
@@ -207,19 +222,35 @@ function mostrar(i){
   $('fInd').value=i[6];$('fUm').value=i[7];$('fAc').value=i[8];$('fQuien').value=i[9];$('fPaso').value=i[10];
   $('ojo').innerHTML='<b>⚠️ Ojo:</b> '+esc(i[11]);
   $('ref').innerHTML='<b>Para mirar:</b> <a href="'+i[12][1]+'" target="_blank" rel="noopener">'+esc(i[12][0])+' ↗</a>';
-  $('bCopiar').disabled=false;$('bOtra').disabled=false;$('copiado').textContent='';
+  $('bCopiar').disabled=false;$('bOtra').disabled=false;$('bProyecto').disabled=false;$('copiado').textContent='';
 }
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 $('bGirar').onclick=()=>{const l=candidatos();mostrar(elegir(l.length?l:IDEAS));};
 $('bSorpresa').onclick=()=>{selE=null;selT=null;marcar('eslabones',null,ESL);marcar('tecnicas',null,TEC);contar();mostrar(elegir(IDEAS));};
 $('bOtra').onclick=()=>{if(!actual)return;const l=IDEAS.filter(i=>i[1]===actual[1]&&i!==actual);mostrar(elegir(l.length?l:IDEAS));};
-$('bCopiar').onclick=async()=>{
+function ficha(){
   const v=id=>$(id).value.trim();
-  const txt=`💡 ${v('fTitulo')}\n1. Pregunta: ${v('fPregunta')}\n2. Dato: ${v('fDato')}\n3. Técnica: ${v('fIA')}\n4. Indicador: ${v('fInd')} · Umbral: ${v('fUm')} · Acción: ${v('fAc')}\n5. Quién responde: ${v('fQuien')}\nPrimer paso (2 semanas): ${v('fPaso')}`;
-  try{await navigator.clipboard.writeText(txt);$('copiado').textContent='✔ Copiada: pegala en el chat o en el foro.';}
+  return `💡 ${v('fTitulo')}\n1. Pregunta: ${v('fPregunta')}\n2. Dato: ${v('fDato')}\n3. Técnica: ${v('fIA')}\n4. Indicador: ${v('fInd')} · Umbral: ${v('fUm')} · Acción: ${v('fAc')}\n5. Quién responde: ${v('fQuien')}\nPrimer paso (2 semanas): ${v('fPaso')}`;
+}
+async function copiar(txt,msg){
+  try{await navigator.clipboard.writeText(txt);$('copiado').textContent=msg;}
   catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');$('copiado').textContent='✔ Copiada: pegala en el chat o en el foro.';}catch(_){$('copiado').textContent='No se pudo copiar: seleccioná el texto a mano.';}ta.remove();}
-};
+    try{document.execCommand('copy');$('copiado').textContent=msg;}catch(_){$('copiado').textContent='No se pudo copiar: seleccioná el texto a mano.';}ta.remove();}
+}
+$('bCopiar').onclick=()=>copiar(ficha(),'✔ Ficha copiada: pegala en el chat o en el foro.');
+$('bProyecto').onclick=()=>copiar(`Sos un consultor de IA aplicada al sector pesquero argentino. Tengo 25 minutos para convertir esta idea en un mini proyecto que voy a presentar en 4 minutos ante colegas del sector.
+
+MI FICHA
+${ficha()}
+
+Ayudame paso a paso:
+1. Reformulá la pregunta en una frase y decí para quién es.
+2. Estimá el valor con un cálculo simple (horas, kilos, pesos o riesgo evitado). Marcá como SUPUESTO todo número que yo no te haya dado y decime cómo validarlo.
+3. ${MODOS.find(m=>m.id===selM).p}
+4. Listá 3 riesgos, cómo se controlan y quién responde por la decisión.
+5. Cerrá con el primer paso para las próximas dos semanas.
+Reglas: no inventes cifras oficiales ni datos de empresas reales; si no sabés un dato, decilo. Respondé en español, claro y sin jerga.`,'✔ Prompt copiado: pegalo en el asistente que elijas, y después en un segundo modelo para comparar.');
+marcar('modos',selM,MODOS);
 contar();
 </script>
 </body>
