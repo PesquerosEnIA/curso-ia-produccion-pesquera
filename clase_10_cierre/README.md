@@ -26,13 +26,15 @@ Integrar los aprendizajes del curso, presentar una hoja de ruta personal para se
 
 ```
 clase_10_cierre/
-├── slides/          → Presentación de cierre (3 niveles 🟢🟡🔴)
+├── slides/          → presentacion_clase10.html «Del aula al muelle» (vigente) + versiones PDF/PPTX por nivel de sep. 2026
 ├── guia_pdf/        → Guía de cierre (3 niveles 🟢🟡🔴)
 ├── notebooks/       → (no aplica)
 └── recursos/        → lista de recursos de comunidad
 ```
 
 ---
+
+> **Nota:** las presentaciones PDF/PPTX por nivel son de septiembre de 2026 y todavía mencionan el Proyecto Integrador, que dejó de formar parte del curso. La presentación vigente es [`slides/presentacion_clase10.html`](https://pesquerosenia.github.io/curso-ia-produccion-pesquera/clase_10_cierre/slides/presentacion_clase10.html).
 
 ## Cierre — Tu idea y tu hoja de ruta
 
