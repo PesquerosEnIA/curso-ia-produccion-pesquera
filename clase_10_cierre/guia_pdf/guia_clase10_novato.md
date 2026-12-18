@@ -50,17 +50,17 @@ No hace falta saber programar para empezar. Tres cosas concretas:
 
 ---
 
-## 4. Tu proyecto integrador
+## 4. Tu idea
 
-Para cerrar el curso, presentás **un caso propio** (5–7 minutos), respondiendo:
+Para cerrar el curso, escribí **un caso propio** en cinco líneas:
 
-1. **El problema** que ves en tu trabajo.
-2. **Los datos** que hay o podrían recolectarse.
-3. **La idea de solución** con IA.
-4. **La mejora** que esperarías.
-5. **Las barreras** que anticipás.
+1. **La pregunta:** qué decisión querés mejorar en tu trabajo.
+2. **El dato:** qué datos hay o podrían recolectarse.
+3. **La técnica:** qué haría la IA.
+4. **La acción:** qué se mira, cuándo preocuparse y qué se hace.
+5. **Quién responde:** quién decide.
 
-No hace falta código: se evalúa que **entiendas el problema y la oportunidad**.
+No hace falta código. La [Fábrica de ideas](https://pesquerosenia.github.io/curso-ia-produccion-pesquera/interactivos/c10_fabrica_ideas.html) te ayuda a armarla.
 
 ---
 

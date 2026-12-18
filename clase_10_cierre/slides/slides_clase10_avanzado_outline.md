@@ -71,7 +71,7 @@ Ahora: validación temporal + versionado.
 
 ---
 
-### Slide 11 — Proyecto integrador (exigencia avanzada)
+### Slide 11 — Tu idea (exigencia avanzada)
 Pipeline reproducible + validación temporal + plan de despliegue + restricciones de sostenibilidad.
 
 ---

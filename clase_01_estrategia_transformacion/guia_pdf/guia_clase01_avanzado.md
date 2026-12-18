@@ -107,7 +107,7 @@ Elegí una organización (real o representativa) y esbozá:
 3. El **caso de negocio** de la iniciativa prioritaria (beneficio, costo, ROI aproximado).
 4. Dos **riesgos de adopción** y su mitigación.
 
-Este mini-plan puede ser la base de tu **proyecto integrador**.
+Este mini-plan puede ser la base de tu **idea para el cierre del curso**.
 
 ---
 

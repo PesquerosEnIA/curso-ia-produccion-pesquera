@@ -79,4 +79,4 @@ Diseño centrado en el operador; explicabilidad para adopción y regulación.
 
 ### Slide 12 — Actividad + cierre
 Mini-plan de transformación: madurez + 3 iniciativas + ROI + riesgos.
-Base del proyecto integrador. Comunidad PesquerosEnIA.
+Base de tu idea para el cierre del curso. Comunidad PesquerosEnIA.

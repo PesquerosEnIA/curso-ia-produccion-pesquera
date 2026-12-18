@@ -17,7 +17,7 @@
 2. Evaluar el potencial real de implementación de IA en el contexto de cada participante.
 3. Construir una hoja de ruta personal para continuar el aprendizaje después del curso.
 4. Reflexionar sobre el uso ético y sostenible de la IA en el sector pesquero.
-5. Presentar y recibir retroalimentación sobre el proyecto integrador.
+5. Formular una idea propia de aplicación de IA, con su primer paso concreto.
 
 ---
 
@@ -173,30 +173,21 @@ PesquerosEnIA es una comunidad abierta con una misión clara: **construir el pue
 
 ---
 
-## 5. Proyecto integrador: presentación y retroalimentación
+## 5. Tu idea: de la ficha al primer paso
 
-### La consigna del proyecto
+A lo largo del curso, cada participante fue construyendo la comprensión de un problema concreto de su sector donde la IA puede aportar valor. El cierre es escribirlo como una **ficha de cinco líneas**:
 
-A lo largo del curso, cada participante fue construyendo (formalmente o informalmente) la comprensión de un problema concreto en su sector donde la IA puede aportar valor.
+1. **La pregunta:** ¿qué decisión mejora, y para quién?
+2. **El dato:** ¿qué datos existen o podrían recolectarse?
+3. **La técnica:** ¿qué hace la IA (leer, ordenar, predecir, ver, actuar o responder)?
+4. **Indicador, umbral y acción:** ¿qué se mira, cuándo preocuparse y qué se hace?
+5. **Quién responde:** ¿quién firma la decisión?
 
-El **proyecto integrador** consiste en presentar ese caso de uso con la siguiente estructura (5-7 minutos por presentación):
+Y sumarle un **primer paso** que se pueda dar en dos semanas, con datos que ya existen.
 
-1. **El problema:** ¿qué ineficiencia, riesgo o desafío identificás en tu contexto?
-2. **Los datos:** ¿qué datos existen o podrían recolectarse?
-3. **La solución IA propuesta:** ¿qué tipo de modelo o herramienta aplicarías?
-4. **El impacto esperado:** ¿qué mejora concreta generaría?
-5. **Las barreras:** ¿qué obstáculos anticipás para implementarlo?
+Para armarla, la [Fábrica de ideas](https://pesquerosenia.github.io/curso-ia-produccion-pesquera/interactivos/c10_fabrica_ideas.html) propone fichas por eslabón y parte del circuito, y genera un prompt para trabajarlas con el asistente de IA que uses.
 
-### Criterios de evaluación
-
-| Criterio | Descripción | Peso |
-|----------|-------------|------|
-| Relevancia del problema | ¿Es un problema real y significativo del sector? | 25% |
-| Factibilidad técnica | ¿La solución propuesta es técnicamente viable? | 25% |
-| Conocimiento del dominio | ¿Demuestra comprensión del sector pesquero? | 25% |
-| Claridad de presentación | ¿Se comunica claramente la idea? | 25% |
-
-*No se requiere código ni implementación — se evalúa la comprensión conceptual y la capacidad de identificar y formular el problema.*
+*No se requiere código: lo importante es identificar y formular bien el problema.*
 
 ---
 

@@ -65,5 +65,5 @@ Señales: Pampa Azul, Starlink, INIDEP, PesquerosEnIA.
 
 ### Slide 10 — Actividad + cierre
 Cada uno piensa **un problema propio** que la IA podría ayudar (ficha).
-Puede ser tu proyecto integrador. Comunidad PesquerosEnIA.
+Puede ser tu idea para el cierre del curso. Comunidad PesquerosEnIA.
 *Nota: Construimos el mapa de necesidades del grupo.*

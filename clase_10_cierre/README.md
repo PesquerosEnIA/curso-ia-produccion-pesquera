@@ -29,19 +29,22 @@ clase_10_cierre/
 ├── slides/          → Presentación de cierre (3 niveles 🟢🟡🔴)
 ├── guia_pdf/        → Guía de cierre (3 niveles 🟢🟡🔴)
 ├── notebooks/       → (no aplica)
-└── recursos/        → rubrica_proyecto_integrador.md · lista de recursos de comunidad
+└── recursos/        → lista de recursos de comunidad
 ```
 
 ---
 
-## Evaluación — Proyecto Integrador
+## Cierre — Tu idea y tu hoja de ruta
 
-La acreditación del curso requiere **asistencia ≥ 75 %** y la entrega/presentación del
-**Proyecto Integrador** (caso de uso de IA aplicado al sector del propio participante).
+El curso cierra con una **idea propia**, escrita como una ficha de cinco líneas, y un **primer paso** concreto:
 
-- **Rúbrica imprimible:** [`recursos/rubrica_proyecto_integrador.md`](recursos/rubrica_proyecto_integrador.md)
-  — 4 criterios × 25 pts (Relevancia · Factibilidad técnica · Conocimiento del dominio · Claridad),
-  con niveles de desempeño, planilla de puntaje y adaptación por perfil.
+1. **La pregunta:** qué decisión mejora y para quién.
+2. **El dato:** qué ya tenés o podrías conseguir.
+3. **La técnica:** qué hace la IA.
+4. **Indicador, umbral y acción.**
+5. **Quién responde** por la decisión.
+
+La [Fábrica de ideas](https://pesquerosenia.github.io/curso-ia-produccion-pesquera/interactivos/c10_fabrica_ideas.html) propone fichas por eslabón (mar y flota, muelle, planta, acuicultura, comercialización, gestión y ciencia) y genera un prompt para trabajarlas con el asistente de IA que uses.
 
 ---
 

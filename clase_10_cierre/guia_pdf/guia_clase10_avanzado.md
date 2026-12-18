@@ -82,9 +82,9 @@ y regulador (C9), todo bajo validación temporal y monitoreo (C10).
 
 ---
 
-## 6. Proyecto integrador (exigencia avanzada)
+## 6. Tu idea (exigencia avanzada)
 
-Además de la consigna general, para este nivel se valora:
+Además de la ficha de cinco líneas, para este nivel conviene sumar:
 - Un **pipeline reproducible** (datos → features → modelo → evaluación).
 - **Validación temporal** y discusión de degradación.
 - Un **plan de despliegue y monitoreo** (aunque el modelo sea simple).

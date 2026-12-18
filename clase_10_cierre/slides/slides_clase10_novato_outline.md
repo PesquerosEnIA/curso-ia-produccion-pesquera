@@ -33,9 +33,9 @@ En 3–6 meses: abrir un notebook en Colab, pasar al Nivel Intermedio.
 
 ---
 
-### Slide 5 — Tu proyecto integrador
-Presentá un caso propio: problema, datos, idea de IA, mejora, barreras.
-*Nota: No hace falta código; se evalúa la comprensión.*
+### Slide 5 — Tu idea
+Escribí un caso propio en cinco líneas: pregunta, dato, técnica, acción y quién responde.
+*Nota: No hace falta código. La Fábrica de ideas ayuda a armarla.*
 
 ---
 

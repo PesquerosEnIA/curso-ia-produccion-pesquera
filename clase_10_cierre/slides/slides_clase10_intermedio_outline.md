@@ -93,20 +93,18 @@ Bajo impacto  │  Análisis de datos históric │  Big Data en nube ●
 
 ---
 
-### Slide 6 — Proyectos integradores (presentaciones)
+### Slide 6 — Sus ideas
 
-**Título:** Sus proyectos — la IA en su propio contexto
+**Título:** Sus ideas — la IA en su propio contexto
 
-*[Espacio para presentaciones del grupo — 30-40 minutos]*
+**Cada idea en cinco líneas:**
+1. La pregunta y para quién
+2. El dato disponible
+3. La técnica de IA
+4. Indicador, umbral y acción
+5. Quién responde
 
-**Estructura de cada presentación (5-7 min):**
-1. El problema identificado
-2. Los datos disponibles
-3. La solución IA propuesta
-4. El impacto esperado
-5. Las barreras a superar
-
-*Nota: Crear un ambiente de feedback constructivo. No criticar — enriquecer. Cada presentación es un caso de uso real del sector.*
+*Nota: Crear un ambiente de feedback constructivo. No criticar — enriquecer. Cada idea es un caso de uso real del sector.*
 
 ---
 
@@ -246,7 +244,6 @@ Bajo impacto  │  Análisis de datos históric │  Big Data en nube ●
 
 **Requisitos cumplidos:**
 - ✅ Asistencia ≥75% de las clases
-- ✅ Proyecto integrador presentado
 
 **Emite:** Universidad Tecnológica Nacional, Facultad Regional Chubut
 **Avala:** PesquerosEnIA

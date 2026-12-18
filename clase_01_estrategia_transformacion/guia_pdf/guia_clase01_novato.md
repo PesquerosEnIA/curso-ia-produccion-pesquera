@@ -91,7 +91,7 @@ En 20 minutos, pensá tu caso y completá:
 | ¿La IA podría predecir, clasificar, optimizar o automatizar algo ahí? | |
 | ¿Qué mejora esperaría? | |
 
-Lo compartimos en grupo. Este caso puede ser tu **proyecto integrador** del final.
+Lo compartimos en grupo. Este caso puede ser tu **idea** para el cierre del curso.
 
 ---
 
